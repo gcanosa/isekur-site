@@ -510,7 +510,7 @@ announce_back = on</pre>
 /plugin set autoaway@sekurnet/#isekur announce_back off   <span class="c"># ...but not in #isekur</span></pre>
 
 <h3>Writing a plugin</h3>
-<p>A plugin is a single file, <code>~/.config/isekur/plugins/&lt;name&gt;.lua</code>. The name can use letters, digits, <code>_</code> and <code>-</code>. The file runs once when the plugin loads, and that first run is where it declares its settings, its commands and the events it handles. Here is a complete one:</p>
+<p>A plugin is a single file, <code>~/.config/isekur/plugins/&lt;name&gt;.lua</code>. The name can use letters, digits, <code>_</code> and <code>-</code>. The file runs once when the plugin loads, and that first run is where it declares its settings, its commands and the events it handles. The full guide is <a href="https://github.com/gcanosa/isekur-plugins/blob/main/WRITING.md">WRITING.md</a>. Here is a complete one:</p>
 <pre><span class="c">-- version: 1.0</span>
 <span class="c">-- ~/.config/isekur/plugins/hello.lua</span>
 isekur.setting("greeting", "Hello", "c", "what /hello says first")  <span class="c">-- default "Hello", per channel</span>
