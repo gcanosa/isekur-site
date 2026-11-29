@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iSekur — open source terminal IRC client with a webchat</title>
-<meta name="description" content="iSekur is a free, open source terminal IRC client for macOS and Linux: 45 color themes, IRCv3 and SASL, detach and attach like tmux, a built-in webchat that mirrors your session (bouncer style), and end-to-end encrypted chats.">
-<meta name="keywords" content="IRC client, terminal IRC client, open source IRC, IRCv3, IRC bouncer, webchat, TUI, macOS, Linux, C++">
+<meta name="description" content="iSekur is a free, open source terminal IRC client for macOS and Linux: 45 color themes, IRCv3 and SASL, detach and attach like tmux, a built-in webchat that mirrors your session (bouncer style), end-to-end encrypted chats, and soju and ZNC bouncer support.">
+<meta name="keywords" content="IRC client, terminal IRC client, open source IRC, IRCv3, IRC bouncer, soju, ZNC, webchat, TUI, macOS, Linux, C++">
 <meta name="author" content="Gerardo Canosa">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gcanosa.github.io/isekur-site/">
@@ -158,13 +158,14 @@ ul.ticks li::before{content:"›";position:absolute;left:6px;top:4px;font:700 20
 
 /* compare */
 .cmp{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
-.cmp table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:720px}
+.cmp table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:820px}
 .cmp th,.cmp td{padding:10px 14px;text-align:center;border-bottom:1px solid var(--line);color:var(--muted)}
 .cmp tr:last-child td{border-bottom:0}
 .cmp th{font:600 13px var(--mono);color:var(--fg)}
 .cmp td:first-child,.cmp th:first-child{text-align:left;color:#d6d2ee}
 .cmp .me{color:var(--pink);background:color-mix(in srgb,var(--pink) 7%,transparent)}
 .cmp .y{color:var(--green)}
+.git{font:600 10.5px var(--mono);color:var(--bg);background:var(--cyan,#7dcfff);border-radius:5px;padding:1px 5px;vertical-align:middle}
 .cmp-note{color:var(--muted);font-size:14px;margin:12px 0 0}
 
 pre.sh{background:#06050c;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14px;line-height:1.75;overflow:auto;margin:0;color:#d6d2ee}
@@ -361,6 +362,7 @@ footer a{color:var(--muted);text-decoration:underline}
       <h2>Your session,<br>in any IRC client.</h2>
       <p class="lead">iSekur is a bouncer too. irssi, WeeChat, HexChat, mIRC or a phone app connect to it and share the live session.</p>
       <p><a href="docs.html#bnc">Set it up in two minutes →</a></p>
+      <p class="lead">Already run <b>soju</b> or <b>ZNC</b>? iSekur is a client for them too: with soju, one login adds all your networks <span class="git" title="In the git version: not in 0.5.3">git</span>; with ZNC, you get the backlog and what your other clients sent. <a href="docs.html#bouncers">How →</a></p>
     </div>
     <pre class="sh">  /set bnc.user me
   /bnc password       <span class="c"># the one your clients log in with</span>
@@ -390,22 +392,24 @@ footer a{color:var(--muted);text-decoration:underline}
 <section id="compare">
   <div class="kicker">Compared</div>
   <h2>Where it fits.</h2>
-  <p class="lead">The bouncer, the webchat and the encryption come in one binary.</p>
+  <p class="lead">A terminal client with the webchat, the bouncer and the encryption in one binary.</p>
   <div class="cmp"><table>
-    <thead><tr><th></th><th class="me">iSekur</th><th>WeeChat</th><th>irssi</th><th>HexChat</th><th>mIRC</th><th>The Lounge</th></tr></thead>
+    <thead><tr><th></th><th class="me">iSekur</th><th>WeeChat</th><th>irssi</th><th>HexChat</th><th>mIRC</th><th>The Lounge</th><th>Lurker</th></tr></thead>
     <tbody>
-      <tr><td>Runs in a terminal</td><td class="me y">✓</td><td class="y">✓</td><td class="y">✓</td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><td>Detach &amp; attach, built in</td><td class="me y">✓</td><td>tmux</td><td>tmux</td><td>—</td><td>—</td><td class="y">✓</td></tr>
-      <tr><td>Attach from another machine</td><td class="me y">✓</td><td>relay</td><td>ssh + tmux</td><td>—</td><td>—</td><td>browser</td></tr>
-      <tr><td>Webchat of the live session</td><td class="me y">✓</td><td>add-on</td><td>—</td><td>—</td><td>—</td><td class="y">✓</td></tr>
-      <tr><td>Built-in BNC for other IRC clients</td><td class="me y">✓</td><td>relay</td><td>proxy module</td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><td>End-to-end encryption</td><td class="me y">✓</td><td>script</td><td>plugin</td><td>plugin</td><td>DLL</td><td>—</td></tr>
-      <tr><td>IRCv3, drafts included</td><td class="me y">✓</td><td>some</td><td>some</td><td>—</td><td>some</td><td>some</td></tr>
-      <tr><td>Live theme picker</td><td class="me y">✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="y">✓</td></tr>
-      <tr><td>Open source, maintained</td><td class="me y">✓</td><td class="y">✓</td><td class="y">✓</td><td>archived</td><td>shareware</td><td class="y">✓</td></tr>
+      <tr><td>Runs in a terminal</td><td class="me y">✓</td><td class="y">✓</td><td class="y">✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Detach &amp; attach, built in</td><td class="me y">✓</td><td>tmux</td><td>tmux</td><td>—</td><td>—</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Attach from another machine</td><td class="me y">✓</td><td>relay</td><td>ssh + tmux</td><td>—</td><td>—</td><td>browser</td><td>browser</td></tr>
+      <tr><td>Webchat of the live session</td><td class="me y">✓</td><td>add-on</td><td>—</td><td>—</td><td>—</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Built-in BNC for other IRC clients</td><td class="me y">✓</td><td>relay</td><td>proxy module</td><td>—</td><td>—</td><td>—</td><td class="y">✓</td></tr>
+      <tr><td>End-to-end encryption</td><td class="me y">✓</td><td>script</td><td>plugin</td><td>plugin</td><td>DLL</td><td>—</td><td class="y">✓</td></tr>
+      <tr><td>IRCv3, drafts included</td><td class="me y">✓</td><td>some</td><td>some</td><td>—</td><td>some</td><td>some</td><td class="y">✓</td></tr>
+      <tr><td>Chat history from the server (CHATHISTORY)</td><td class="me y">✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="y">✓</td></tr>
+      <tr><td>soju: your networks add themselves</td><td class="me y">✓ <span class="git" title="In the git version: not in 0.5.3">git</span></td><td>script</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Live theme picker</td><td class="me y">✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="y">✓</td><td class="y">✓</td></tr>
+      <tr><td>Open source, maintained</td><td class="me y">✓</td><td class="y">✓</td><td class="y">✓</td><td>archived</td><td>shareware</td><td class="y">✓</td><td class="y">✓</td></tr>
     </tbody>
   </table></div>
-  <p class="cmp-note">tmux, relay, script, plugin: an extra tool or add-on to install.</p>
+  <p class="cmp-note">tmux, relay, script, plugin: an extra tool or add-on to install. —: not built in, going by each project's documentation and the <a href="https://ircv3.net/software/clients">IRCv3 support tables</a> and <a href="https://github.com/emersion/soju/blob/master/contrib/clients.md">soju's client list</a>, November 2026.</p>
 </section>
 
 <section id="install">

@@ -166,6 +166,7 @@ figure.shot figcaption code{font-size:.9em}
   <a href="#backup">Backup and restart</a>
   <a href="#webchat">The webchat</a>
   <a href="#bnc">BNC (bouncer)</a>
+  <a href="#bouncers">soju, ZNC and others</a>
   <a href="#security">Security</a>
   <a href="#fifo">FIFO (scripts and shells)</a>
   <a href="#themes">Themes</a>
@@ -418,6 +419,33 @@ backlog       = 50                  <span class="c"># lines of each tab a client
 /connect home</pre>
 <p>It gets the IRCv3 the BNC offers: <code>draft/chathistory</code> served from the home iSekur's tabs (history on join and when scrolling up, even on networks without it), <code>message-tags</code> (replies, reactions, typing), <code>echo-message</code>, <code>labeled-response</code>, <code>server-time</code>, <code>batch</code>, <code>away-notify</code>, <code>account-notify</code>, <code>account-tag</code>, <code>chghost</code>, <code>setname</code>, <code>extended-join</code>, <code>multi-prefix</code>, <code>userhost-in-names</code> and <code>invite-notify</code>. Other IRCv3 clients ask for what they know the same way.</p>
 <div class="tip">The BNC and attaching over ssh aren't the same thing. <code>ssh -t host isekur --attach</code> shows the remote iSekur itself, with everything. The BNC lets any IRC client in with its own look, but only what IRC carries: no <code>/set</code>, plugins or log browser.</div>
+
+<h2 id="bouncers">soju, ZNC and other bouncers</h2>
+<p>The section above is iSekur <i>as</i> a bouncer. It is also a client for one you already run. There is no bouncer type to pick: add it like any network, and iSekur goes by what the server says it can do.</p>
+<h3>soju <span class="git" title="In the git version: not in 0.5.3">git</span></h3>
+<p>Log in with SASL, with just your user name:</p>
+<pre>[server.soju]
+host      = bnc.example.org
+tls       = on
+sasl_user = alice
+sasl_pass = secret</pre>
+<p>Every network you have in soju appears as a network of its own, and stays in step: add or delete one in soju (<code>/msg BouncerServ help</code>, in the <code>soju</code> network) and iSekur follows while it runs. Each is saved as <code>[server.name]</code> with <code>bouncer = soju</code> and its <code>bouncer_netid</code>; the address and login stay in <code>[server.soju]</code>, and other settings of yours go in the network's own section. <code>/disconnect</code> takes iSekur off one network while soju stays on it. <code>/server del soju</code> removes it and its networks.</p>
+<table>
+<tr><th>Login</th><th>What you get</th></tr>
+<tr><td><code>alice</code> with SASL</td><td>all your networks</td></tr>
+<tr><td><code>alice/libera</code></td><td>that network only (0.5.3 too)</td></tr>
+<tr><td><code>/set server.soju.bouncer_networks off</code></td><td>no networks are added</td></tr>
+</table>
+<p>Listing networks needs SASL: soju only accepts it after that, so with a server password iSekur connects and says so. Chat history comes from soju too, private chats you had no tab open for included <span class="git" title="In the git version: not in 0.5.3">git</span>. File uploads, search and web push, soju's other extensions, aren't used.</p>
+<p>In 0.5.3, add one <code>[server.name]</code> per network, each with <code>sasl_user = alice/network</code>.</p>
+<h3>ZNC</h3>
+<p>Set the server password to <code>user/network:password</code> (<code>/login password</code>). iSekur asks ZNC's playback module for what came after the last line it has, shows what you sent from other clients, and <code>/msg *status help</code> works in a tab of its own.</p>
+<pre>[server.libera]
+host     = znc.example.org
+tls      = on
+password = alice/libera:secret</pre>
+<h3>psyBNC, sBNC and others</h3>
+<p>Give the bouncer's password as the server password (<code>/login password</code>). A bouncer with <code>draft/chathistory</code>, another iSekur included, also sends the history you missed.</p>
 
 <h2 id="security">Security</h2>
 <h3>Passwords in the config</h3>
