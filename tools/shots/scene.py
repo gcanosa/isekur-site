@@ -122,7 +122,7 @@ tls = false
 autojoin = #isekur,#linux,#retro,#secret
 [web]
 autostart = {'on' if web else 'off'}
-port = 18443
+port = {os.environ.get('SHOT_WEB_PORT') or 18443}
 user = me
 password_hash = {HASH}
 """)

@@ -1,7 +1,8 @@
 # ans2html.py capture.ans theme > out.html : a tmux capture-pane -e dump as a macOS-style terminal window
-import sys, re, html, os
+import sys, re, html, os, getpass
 src = open(sys.argv[1]).read()
 src = re.sub(r"\x1b\]8;[^\x1b\x07]*(\x1b\\|\x07)", "", src)  # OSC 8 links
+src = src.replace(f"Attached: {getpass.getuser()},", "Attached: iSekur,")  # the login name stays out of the public shots
 th = open(os.path.join(os.environ.get("ISEKUR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../iSekur")), "themes", sys.argv[2] + ".theme")).read()
 dfg, dbg = re.search(r"^default\s*=\s*(#\w+)\s+(#\w+)", th, re.M).groups()
 P16 = ["#000000","#cd0000","#00cd00","#cdcd00","#0000ee","#cd00cd","#00cdcd","#e5e5e5",
