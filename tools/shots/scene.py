@@ -16,7 +16,7 @@ m = bots["morpheus"]
 for ch in ["#isekur", "#linux", "#retro", "#secret"]:
     m.send(f"JOIN {ch}")
 time.sleep(0.3)
-m.send(f"TOPIC #isekur :iSekur {C}13colorful{O} terminal IRC client | {B}v0.5{B} out now | https://github.com/gcanosa/iSekur")
+m.send(f"TOPIC #isekur :iSekur {C}13colorful{O} terminal IRC client | {B}v0.6{B} out now | https://github.com/gcanosa/iSekur")
 for n, b in bots.items():
     if n not in ("morpheus", "cypher"): b.send("JOIN #isekur")
 bots["tank"].send("JOIN #retro"); bots["trinity"].send("JOIN #secret")

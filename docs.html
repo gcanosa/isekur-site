@@ -39,8 +39,13 @@ nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:#0b0a
 nav .in{display:flex;align-items:center;gap:22px;height:58px;max-width:1280px;margin:0 auto;padding:0 16px}
 .logo{display:inline-flex;align-items:center;gap:12px}
 .logo .mark{display:block}
+.logo .name{font:400 20px/1 var(--mono);color:var(--fg)}
+.logo .name i{display:inline-block;width:9px;height:17px;margin-left:3px;background:var(--cyan);vertical-align:-2px;animation:namecur 1.1s steps(1) infinite}
+@keyframes namecur{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo .name i{animation:none}}
+.logo:hover{text-decoration:none}
 .logo small{font:500 15px var(--mono);color:var(--muted)}
-nav .links{margin-left:auto;display:flex;gap:18px;font-size:15px}
+nav .links{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:15px}
 nav .links a{color:var(--muted)}
 #menu{display:none;margin-left:auto;font:600 14px var(--mono);background:#ffffff0d;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
 .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;max-width:1280px;margin:0 auto;padding:0 16px}
@@ -140,7 +145,7 @@ figure.shot figcaption code{font-size:.9em}
 <body>
 
 <nav><div class="in">
-  <a class="logo" href="./" aria-label="iSekur docs" title="iSekur"><img class="mark" src="img/logo-40.png" srcset="img/logo-80.png 2x, img/logo-120.png 3x" width="40" height="40" alt=""><small>docs</small></a>
+  <a class="logo" href="./" aria-label="iSekur docs" title="iSekur"><img class="mark" src="img/logo-40.png" srcset="img/logo-80.png 2x, img/logo-120.png 3x" width="40" height="40" alt=""><span class="name" aria-hidden="true">iSekur<i></i></span><small>docs</small></a>
   <div class="links">
     <a href="./">Home</a>
     <a href="#guide">Guide</a>
@@ -185,7 +190,6 @@ figure.shot figcaption code{font-size:.9em}
   <h1><span>iSekur</span> documentation</h1>
   <p class="lead">Everything about the iSekur IRC client: getting it running, a tutorial, how each part works, and a reference of every command and setting.</p>
   <p>In iSekur itself, <code>/help</code> lists the commands, <code>/help command</code> explains one, <code>/guide</code> opens the tutorial and <code>/set</code> opens the settings window. The <a href="#guide">guide</a>, <a href="#commands">command</a> and <a href="#settings">settings</a> sections below come straight from those, so they match the app.</p>
-  <div class="tip">This page describes the latest code in the <a href="https://github.com/gcanosa/iSekur">git repository</a>. The latest release is <b>0.5.3</b>: what <span class="git" title="In the git version: not in 0.5.3">git</span> marks isn't in it yet, and comes with the next release. To have it now, <a href="#from-source">build from source</a>. The command and settings reference is the git version's too.</div>
   <div class="cards">
     <a href="#install">Install<span>Homebrew, packages or source</span></a>
     <a href="#guide">First steps<span>The 12-page tutorial, about 5 minutes</span></a>
@@ -219,9 +223,9 @@ man isekur</pre>
 /save                                  <span class="c"># writes them to the file (comments are kept)</span></pre>
 <p>Server settings take effect on the next <code>/connect</code>, and <code>[web]</code> after <code>/web stop</code> and <code>/web start</code>. <code>/reload</code> re-reads the file after you edit it by hand.</p>
 <p>The first start also opens the <a href="#guide">first steps guide</a> in a <code>*guide</code> tab. Its "Don't show this at startup" box sets <code>show_guide = off</code>, and <code>/guide</code> opens it again.</p>
-<p>In 0.5.3, <code>/save</code> keeps a network you added with <code>/server</code>. In the git version <span class="git" title="In the git version: not in 0.5.3">git</span> that network is temporary: it stays out of <code>/servers</code> and the config, <code>/save</code> leaves it out, and it is gone at the next start. <code>-save</code> keeps it (written at once), as do <code>/server name -save</code> for one already open, <code>/autojoin snap</code> and <code>/login</code>.</p>
+<p>A network you add with <code>/server</code> is temporary: it stays out of <code>/servers</code> and the config, <code>/save</code> leaves it out, and it is gone at the next start. <code>-save</code> keeps it (written at once), as do <code>/server name -save</code> for one already open, <code>/autojoin snap</code> and <code>/login</code>.</p>
 <figure class="shot"><a href="img/doc-welcome.png" target="_blank" rel="noopener"><img width="1718" height="1028" src="img/doc-welcome.png" alt="The iSekur welcome tab with the banner" loading="lazy"></a><figcaption>The cmd tab after starting: the banner in the theme's colors, the <code>/guide</code> hint and where the webchat listens</figcaption></figure>
-<div class="tip">The quickest way in: <code>/server irc.sekurnet.org 6697 -tls -name sekurnet</code>, then <code>/join #iSekur</code>. That's iSekur's own channel, for help and feedback. To keep the network, <code>/save</code> (git version: <code>/server sekurnet -save</code>).</div>
+<div class="tip">The quickest way in: <code>/server irc.sekurnet.org 6697 -tls -name sekurnet</code>, then <code>/join #iSekur</code>. That's iSekur's own channel, for help and feedback. To keep the network: <code>/server sekurnet -save</code>.</div>
 
 <h2 id="guide">First steps guide</h2>
 <p>The same pages <code>/guide</code> shows in the app. Turn them with the buttons or the ← → keys.</p>
@@ -278,7 +282,7 @@ man isekur</pre>
 </table>
 <div class="duo"><figure class="shot"><a href="img/doc-suggest.png" target="_blank" rel="noopener"><img width="1718" height="1028" src="img/doc-suggest.png" alt="Live command suggestions above the input line" loading="lazy"></a><figcaption>Typing a command lists what fits, with its arguments: <kbd>↑</kbd> <kbd>↓</kbd> pick, <kbd>Tab</kbd> completes</figcaption></figure><figure class="shot"><a href="img/doc-find.png" target="_blank" rel="noopener"><img width="1718" height="1028" src="img/doc-find.png" alt="The tab finder" loading="lazy"></a><figcaption><kbd>Ctrl+G</kbd> finds a tab by part of its name, Enter goes there</figcaption></figure></div>
 <p>The Alt keys are the same in the terminal and the webchat. On a Mac, Option is Alt once the terminal sends it as one: if Option+A types <code>å</code>, see <a href="#trouble-alt">Alt / Option keys don't work</a>.</p>
-<h3 id="rebind">Changing keys <span class="git" title="In the git version: not in 0.5.3">git</span></h3>
+<h3 id="rebind">Changing keys</h3>
 <p>Open <code>/keys</code> (<kbd>F1</kbd>), pick an action (<kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd>, or a click) and press the new key. The box says what that key is taken from, and offers <b>Replace</b>, <b>Add</b> (the old keys stay too), <b>Default</b> or <b>Cancel</b>. The choice is written to the config at once, in the terminal and the webchat.</p>
 <p>Two keys in a row work too, like tmux: press <kbd>Ctrl+B</kbd> then <kbd>D</kbd>. The status bar shows the first one waiting and <kbd>Esc</kbd> cancels. A first key that formats or edits text (<kbd>Ctrl+B</kbd>, <kbd>Ctrl+U</kbd>) still does that when pressed twice; inside tmux, press <kbd>Ctrl+B</kbd> twice for each one. The webchat ignores two-key combos for actions that only the terminal has. Only keys that reach iSekur can be learned: browsers keep <kbd>Ctrl+W</kbd>, <kbd>Ctrl+T</kbd> and <kbd>Ctrl+N</kbd>.</p>
 <p>The same by hand:</p>
@@ -293,10 +297,10 @@ man isekur</pre>
   <li>Drag a tab onto another to move it there (a network with all its channels). Drag the <code>│</code> edge of the side tab list or the nicklist to make it wider or narrower (<a href="#layout">layout</a>).</li>
   <li><b>Right click a nick</b>: query, whois, CTCPs, ignore, plus op / voice / kick / ban when your rank allows, and kill / G-line for IRC operators.</li>
   <li><b>Right click a channel tab</b>: quiet mode (each click steps off, all, smart), mute, clear, E2E, the ban list, add to or remove from autojoin, close.</li>
-  <li><b>Right click the console (cmd) tab</b>: clear, Servers, Settings, Keys and, with a lock password, Lock. <span class="git" title="In the git version: not in 0.5.3">git</span></li>
-  <li>A right click opens a tab's menu without moving you to that tab. <span class="git" title="In the git version: not in 0.5.3">git</span></li>
+  <li><b>Right click the console (cmd) tab</b>: clear, Servers, Settings, Keys and, with a lock password, Lock.</li>
+  <li>A right click opens a tab's menu without moving you to that tab.</li>
   <li><b>Right click a server tab</b>: connect, reconnect or disconnect, fold its channels, connect at startup, close.</li>
-  <li><b>Links</b> in messages and the topic: double click one (or <kbd>Ctrl</kbd>+click, <kbd>Alt</kbd>+click) to open it in your browser, or right click it for <b>Open</b> and <b>Copy URL</b>. The one under the pointer is underlined. Over SSH, or with no display, Open copies the link instead. They are also terminal hyperlinks (OSC 8); in tmux, add <code>set -as terminal-features ",*:hyperlinks"</code> for those. <span class="git" title="In the git version: not in 0.5.3">git</span> In 0.5.3, <kbd>Cmd</kbd>+click (<kbd>Ctrl</kbd>+click on Linux) opens a link.</li>
+  <li><b>Links</b> in messages and the topic: double click one (or <kbd>Ctrl</kbd>+click, <kbd>Alt</kbd>+click) to open it in your browser, or right click it for <b>Open</b> and <b>Copy URL</b>. The one under the pointer is underlined. Over SSH, or with no display, Open copies the link instead. They are also terminal hyperlinks (OSC 8); in tmux, add <code>set -as terminal-features ",*:hyperlinks"</code> for those.</li>
   <li>Double click a <code>#channel</code> anywhere to join it.</li>
 </ul>
 
@@ -311,7 +315,7 @@ man isekur</pre>
 <p>With <code>log = on</code>, <code>/logs</code> opens the log browser at this tab's logs: networks and channels on the left, each with its days (newest first), and the picked day on the right. Typing in the find line filters that day as you type. <kbd>Enter</kbd> searches every day of the channel or network picked in the tree; the find line takes words, <code>"a phrase"</code> and <code>nick:alice</code>. <kbd>c</kbd> opens a calendar of the month, <kbd>e</kbd> shows or hides joins and parts, <kbd>[</kbd> and <kbd>]</kbd> go to the day before or after. <code>log_keep</code> deletes old days.</p>
 <div class="duo"><figure class="shot"><a href="img/doc-logs.png" target="_blank" rel="noopener"><img width="1718" height="1096" src="img/doc-logs.png" alt="The log browser" loading="lazy"></a><figcaption><code>/logs</code>: a tree of networks, channels and days, and the picked day's lines</figcaption></figure><figure class="shot"><a href="img/doc-logs-find.png" target="_blank" rel="noopener"><img width="1718" height="1096" src="img/doc-logs-find.png" alt="A search through every day of a channel" loading="lazy"></a><figcaption>A search over every day of #isekur, grouped by day; <kbd>Enter</kbd> on a line opens its day</figcaption></figure></div>
 <h3>Keys and ban lists: /keys, /bans</h3>
-<p><code>/keys</code> (or <kbd>F1</kbd>, <kbd>Alt+K</kbd>) draws every key by group as keycaps, your own <code>[keys]</code> included, and picking one <a href="#rebind">changes it</a> <span class="git" title="In the git version: not in 0.5.3">git</span>. <code>/bans</code> lists the channel's bans with who set each and how long ago; <kbd>Tab</kbd> moves between bans, exceptions and invites, and with halfop or more you add or lift one from the window.</p>
+<p><code>/keys</code> (or <kbd>F1</kbd>, <kbd>Alt+K</kbd>) draws every key by group as keycaps, your own <code>[keys]</code> included, and picking one <a href="#rebind">changes it</a>. <code>/bans</code> lists the channel's bans with who set each and how long ago; <kbd>Tab</kbd> moves between bans, exceptions and invites, and with halfop or more you add or lift one from the window.</p>
 <div class="duo"><figure class="shot"><a href="img/doc-keys.png" target="_blank" rel="noopener"><img width="1718" height="1096" src="img/doc-keys.png" alt="The keys window" loading="lazy"></a><figcaption><code>/keys</code>: every key by group, as keycaps</figcaption></figure><figure class="shot"><a href="img/doc-bans.png" target="_blank" rel="noopener"><img width="1718" height="1096" src="img/doc-bans.png" alt="The ban list window" loading="lazy"></a><figcaption><code>/bans</code>: the channel's bans, sortable and filterable</figcaption></figure></div>
 
 <h2 id="detach">Detach and attach</h2>
@@ -330,7 +334,7 @@ ssh -t host isekur --attach   <span class="c"># another machine's iSekur, in you
 <div class="tip warn">On Linux servers where systemd kills your processes at logout (<code>KillUserProcesses=yes</code>), run <code>loginctl enable-linger $USER</code> once, or iSekur stops when you log out. Detaching isn't available on Cygwin.</div>
 <p>While nothing is attached, the <a href="#plugins">autoaway plugin</a> marks you away (<code>/plugin install autoaway</code>). On a server with <code>draft/pre-away</code>, <code>/set pre_away on</code> marks you away from the first moment of a reconnect that happens while you're detached, and clears it when you attach. When iSekur joins a channel it catches up on what you missed through IRCv3 chathistory, if the server supports it.</p>
 
-<h2 id="backup">Backup, move and restart <span class="git" title="In the git version: not in 0.5.3">git</span></h2>
+<h2 id="backup">Backup, move and restart</h2>
 <p><code>/backup</code> puts your config (servers, saved passwords, aliases, on-connect commands, plugin settings), the key that opens those passwords, your plugins and their data, your themes and the BNC certificate in one <code>.isebak</code> file in <code>~/.config/isekur/backups/</code>, locked with a passphrase of 8 characters or more. Nobody can recover that passphrase. Logs, history and webchat sessions aren't in it, and neither are unsaved changes: <code>/save</code> first.</p>
 <pre>/backup before-upgrade       <span class="c"># or /backup alone: named by date and time</span>
 /restore before-upgrade      <span class="c"># or /restore alone: lists the backups and asks</span></pre>
@@ -373,7 +377,7 @@ password_hash = pbkdf2$sha256$...</pre>
 </ul>
 
 <figure class="shot"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>https://webchat.sekurnet.org</span></div><a href="img/web-set.png" target="_blank" rel="noopener"><img width="2560" height="1520" src="img/web-set.png" alt="The webchat settings dialog in the mIRC theme" loading="lazy"></a></div><figcaption>⚙ edits every setting in place. With the mIRC theme, the dialogs look like Windows 95</figcaption></figure>
-<h3 id="drop">Send a file: drop, paste or /upload <span class="git" title="In the git version: not in 0.5.3">git</span></h3>
+<h3 id="drop">Send a file: drop, paste or /upload</h3>
 <p>With the <b>dropzone</b> plugin (<code>/plugin install dropzone</code>), a file you give iSekur goes to a file host and a box asks what to do with the link: send it to this tab, copy it, or send it to another channel, with an optional message before it. Drag a file onto the webchat (a frame shows what letting go will do), paste a screenshot, tap the paperclip on a phone, drop a file on the terminal, or type <code>/upload file</code> (alone, in the webchat, it opens the file picker).</p>
 <div class="tip warn">The link is public: whoever has it can open the file. The host is a third party, named in the box, and a file is not end-to-end encrypted even from an encrypted tab. Nothing leaves your machine before you answer.</div>
 <h2 id="bnc">BNC (bouncer)</h2>
@@ -413,7 +417,7 @@ backlog       = 50                  <span class="c"># lines of each tab a client
 <p>A client can log in with a certificate instead of the password (SASL EXTERNAL, over TLS). Put the certificate's SHA-256 in <code>/set bnc.certfp</code>, comma-separated for several; get it with <code>openssl x509 -noout -fingerprint -sha256 -in client.pem</code>. Clients without a matching certificate still use the password.</p>
 <h3>Another iSekur as the client</h3>
 <p>A laptop's iSekur can use the one at home as its server, without ssh:</p>
-<pre>/server home.example 6698 -tls -noverify -name home      <span class="c"># git version: add -save</span>
+<pre>/server home.example 6698 -tls -noverify -name home -save
 /set server.home.password me/sekurnet:secret
 /save
 /connect home</pre>
@@ -422,7 +426,7 @@ backlog       = 50                  <span class="c"># lines of each tab a client
 
 <h2 id="bouncers">soju, ZNC and other bouncers</h2>
 <p>The section above is iSekur <i>as</i> a bouncer. It is also a client for one you already run. There is no bouncer type to pick: add it like any network, and iSekur goes by what the server says it can do.</p>
-<h3>soju <span class="git" title="In the git version: not in 0.5.3">git</span></h3>
+<h3>soju</h3>
 <p>Log in with SASL, with just your user name:</p>
 <pre>[server.soju]
 host      = bnc.example.org
@@ -433,11 +437,10 @@ sasl_pass = secret</pre>
 <table>
 <tr><th>Login</th><th>What you get</th></tr>
 <tr><td><code>alice</code> with SASL</td><td>all your networks</td></tr>
-<tr><td><code>alice/libera</code></td><td>that network only (0.5.3 too)</td></tr>
+<tr><td><code>alice/libera</code></td><td>that network only</td></tr>
 <tr><td><code>/set server.soju.bouncer_networks off</code></td><td>no networks are added</td></tr>
 </table>
-<p>Listing networks needs SASL: soju only accepts it after that, so with a server password iSekur connects and says so. Chat history comes from soju too, private chats you had no tab open for included <span class="git" title="In the git version: not in 0.5.3">git</span>. File uploads, search and web push, soju's other extensions, aren't used.</p>
-<p>In 0.5.3, add one <code>[server.name]</code> per network, each with <code>sasl_user = alice/network</code>.</p>
+<p>Listing networks needs SASL: soju only accepts it after that, so with a server password iSekur connects and says so. Chat history comes from soju too, private chats you had no tab open for included. File uploads, search and web push, soju's other extensions, aren't used.</p>
 <h3>ZNC</h3>
 <p>Set the server password to <code>user/network:password</code> (<code>/login password</code>). iSekur asks ZNC's playback module for what came after the last line it has, shows what you sent from other clients, and <code>/msg *status help</code> works in a tab of its own.</p>
 <pre>[server.libera]
@@ -483,9 +486,9 @@ printf '%s\n' 'sekurnet/#chan|hello' &gt; ~/.config/isekur/fifo</pre>
 <div class="tip warn">POSIX only (Linux, macOS, BSDs, Cygwin): native Windows has no named pipes. The pipe is owner-only, ignored while iSekur is locked, and removed at exit.</div>
 
 <h2 id="themes">Themes</h2>
-<p>iSekur comes with 45 24-bit color themes, with a 256-color fallback for terminals that need it (<code>colors = 256</code>). <code>/theme</code> alone opens a picker that previews each one live; <code>/theme name</code> switches directly. Themes are saved without <code>/save</code>.</p>
+<p>iSekur comes with 46 themes, 24-bit color ones and <code>nocolor</code>, with a 256-color fallback for terminals that need it (<code>colors = 256</code>). <code>/theme</code> alone opens a picker that previews each one live; <code>/theme name</code> switches directly. Themes are saved without <code>/save</code>.</p>
 <p>Dark: default, neon, dracula, tokyonight, catppuccin-mocha, gruvbox, nord, onedark, rose-pine, kanagawa, solarized, github-dark, everforest, ayu, nightfox, night-owl, material, contrast-dark. Light: tokyonight-day, catppuccin-latte, gruvbox-light, rose-pine-dawn, solarized-light, github-light, one-light, kanagawa-lotus, nord-light, everforest-light, ayu-light, dayfox, light-owl, material-lighter, contrast-light. Soft, low glare: dusk, ember, midnight and moss (dark), dawn, fog, paper and sage (light). No colors at all: mono, mono-light. Classic: mirc, mirc-dark. <a href="./#themes">See them on the home page.</a></p>
-<p>With <a href="https://no-color.org"><code>NO_COLOR</code></a> set (and not empty) <span class="git" title="In the git version: not in 0.5.3">git</span>, the terminal draws the default theme without colors: it is the <code>nocolor</code> theme, which keeps your terminal's own foreground and background and uses bold, underline and reverse. A theme you chose and the webchat keep their colors.</p>
+<p>With <a href="https://no-color.org"><code>NO_COLOR</code></a> set (and not empty), the terminal draws the default theme without colors: it is the <code>nocolor</code> theme, which keeps your terminal's own foreground and background and uses bold, underline and reverse. A theme you chose and the webchat keep their colors.</p>
 <div class="duo"><figure class="shot"><a href="img/theme-picker.png" target="_blank" rel="noopener"><img width="1718" height="1096" src="img/theme-picker.png" alt="The theme picker" loading="lazy"></a><figcaption><code>/theme</code>: ↑↓ previews each theme live over your chat</figcaption></figure><figure class="shot"><a href="img/chat-mirc.png" target="_blank" rel="noopener"><img width="1718" height="960" src="img/chat-mirc.png" alt="The mIRC theme" loading="lazy"></a><figcaption>mirc: inline <code>&lt;nicks&gt;</code> and brackets, set by the theme's <code>[layout]</code></figcaption></figure></div>
 <h3>Writing your own</h3>
 <p>Copy a theme to <code>~/.config/isekur/themes/mytheme.theme</code>, edit it, and pick it with <code>/theme mytheme</code>. Each <code>[colors]</code> entry is <code>fg [bg] [bold|italic|underline|reverse|dim]</code>. A color is <code>#rrggbb</code>, a 0–255 xterm number, a name (red, cyan, orange…) or <code>default</code>.</p>
@@ -545,7 +548,7 @@ announce_back = on</pre>
   <li><b>seen</b>: <code>/seen nick</code> tells when and where someone was last seen talking, joining, leaving, quitting or changing nick. With <code>/plugin set seen@sekurnet/#isekur reply on</code> it also answers <code>!seen nick</code> in that channel, once every 10 seconds at most. To other people it only tells what happened in that same channel, and only when for anything else. It remembers the 5000 most recent nicks (<code>max</code>).</li>
   <li><b>autosort</b>: keeps the tabs grouped by network, each network's status tab first, then by name. A tab you <code>/move</code> (or drag) stays where you put it and the others sort around it, until iSekur restarts.</li>
   <li><b>tts</b>: reads messages aloud with this machine's speech engine, the webchat's browser voice, or both.</li>
-  <li><b>dropzone</b> <span class="git" title="In the git version: not in 0.5.3">git</span>: the files you drop, paste or <code>/upload</code> go to a file host and iSekur asks what to do with the link (<a href="#drop">send a file</a>). <code>service</code> lists the hosts to try in order (<code>litterbox uguu</code> by default; also <code>catbox</code>, <code>imgur</code> or your own <code>https://</code> address), <code>expire</code> how long a litterbox link lasts, <code>action</code> whether to ask, send or copy.</li>
+  <li><b>dropzone</b>: the files you drop, paste or <code>/upload</code> go to a file host and iSekur asks what to do with the link (<a href="#drop">send a file</a>). <code>service</code> lists the hosts to try in order (<code>litterbox uguu</code> by default; also <code>catbox</code>, <code>imgur</code> or your own <code>https://</code> address), <code>expire</code> how long a litterbox link lasts, <code>action</code> whether to ask, send or copy.</li>
   <li><b>pmguard</b>: private messages from people you haven't let through are held, not opened; <code>/pmguard allow nick</code>, or <b>Allow PMs</b> in the nicklist's right click, opens the query with what they said.</li>
   <li><b>lolcat</b>: the messages in the channels and queries you pick, in rainbow, fire, ice and other palettes, on your screens only: nothing is sent in color and the logs stay plain.</li>
   <li><b>nickcolors</b>: nicks in the colors the chat gives them: the nicks said inside a message (a nick of the channel in someone's text, not in a link or a <code>#name</code>) and/or the user list (<code>where</code>: both, chat or userlist). On your screens only. You are the theme's own color for you, one none of the others has: <code>/set own_nick_color off</code> goes back to the theme's, which another nick can share.</li>
@@ -558,9 +561,9 @@ announce_back = on</pre>
   <li><b>remind</b>: <code>/remind 10m check the build</code>, <code>/remind 1h30m ...</code>, <code>/remind 18:30 call home</code>: shown in that tab and the one you're on, and saved, so one due while iSekur was off shows when it starts. <code>/remind</code> lists them, <code>/remind del 2</code> removes one.</li>
   <li><b>zen</b>: <code>/zen</code> hides the tabs, the nicklist, the topic and the status bar and leaves only the chat, in a column in the middle, the last lines bright and the ones before them dimmed, so you keep the thread without the noise. <code>/zen</code> again or Esc brings everything back; nothing is saved.</li>
   <li><b>slap</b>: <code>/slap bob</code>, the classic large trout, or <code>/slap -s fish bob</code> for a random fish. Several nicks at once, slappers of your own (<code>/slap -h</code>), and <i>Slap</i> in a nick's menu. <code>slapback</code> (off) slaps back whoever slaps you, with limits so two automatic slappers can't keep going.</li>
-  <li><b>radio</b> <span class="git" title="In the git version: not in 0.5.3">git</span>: <code>/radio</code> opens a radio window in the terminal and the webchat, audio only, with four tabs. <i>Recommended</i> is a hand-picked list of over 100 music stations (YouTube's 24/7 channels such as Claude FM and Lofi Girl, SomaFM, Radio Paradise, FIP...), kept free of dead streams. <i>Browse</i> and <i>Search</i> open the community <a href="https://www.radio-browser.info">Radio Browser</a> directory, about 50,000 stations: browse by country, genre or language, top voted and trending, or search by name and narrow it by country, genre, language and quality (<code>/radio find jazz country:CH min:128</code>). <i>Mine</i> holds your own: <b>Add</b> keeps a directory station, <code>/radio add</code> takes an address. A station that doesn't play says why and the next one in the list is tried. The webchat plays it, on a phone too with the screen locked, and the terminal plays it in the background. With iSekur on a server the audio doesn't pass through it: your browser connects to https stations itself (YouTube and http stations still go through iSekur, and so does one your browser can't play). A favorite (<code>/radio play</code> starts it, else a random station), a volume slider, mute, and <code>R: ON</code> in the status bar. https stations need nothing on the machine iSekur runs on; http ones need ffmpeg there, and YouTube ones yt-dlp too (a station that can't play on your setup says so in its row and is skipped). The directory is a third party: what you search for and the stations you play are known to it, and <code>/plugin set radio directory off</code> leaves Browse and Search out.</li>
-  <li><b>eventshidemgr</b> <span class="git" title="In the git version: not in 0.5.3">git</span>: runs of joins, parts, quits, nick changes and, when you switch them on, hostname changes, mode changes, kicks and topic changes fold into one row, <code>› 3 joined, 2 left, 1 mode set</code> in the terminal and <code>⇄ 3 joined, 2 left, 1 mode set ▸</code> in the webchat. A click opens the run and folds it again, and so does leaving the tab. You pick the kinds, one setting each in the plugin's page: <code>joins</code>, <code>leaves</code>, <code>nicks</code> (on), <code>hosts</code>, <code>modes</code>, <code>kicks</code>, <code>topics</code> (off); a kind that doesn't fold stays a plain line and ends the run. Your own events and every message end a run, and a lone event stays a normal line. <code>names</code> puts the nicks in the row. In a <code>/quiet</code> tab nothing shows, as always, unless <code>quiet</code> is <code>fold</code>: then the summary rows stay there. On your screens only: the logs keep every line.</li>
-  <li><b>twilight</b> <span class="git" title="In the git version: not in 0.5.3">git</span>: warms the colors after dark, like f.lux or Night Shift, in the terminal and the webchat and whatever the theme. Night is sunset to sunrise where <i>you</i> are (<code>location</code>: a city, or <code>latitude,longitude</code>, so iSekur on a server in another country still follows your sun and your clock) or the hours you pick (<code>start</code>, <code>end</code>). <code>day</code> and <code>night</code> temperatures in kelvin, an extra <code>dim</code>, a <code>ramp</code> of minutes around sunset and sunrise, a <code>fade</code> (60 seconds) for switching it on or off, a manual change or the end of a pause, and <code>media</code> (on) to tint the webchat's pictures and videos too, the preview plugin's: the screen never jumps, so disabling it at night glides back to bright too. <code>/twilight</code> opens a window with a sun and a moon and a <b>Preview</b> button (<code>/twilight preview</code> sweeps day to night and back), and the same sun, moon and buttons head its page in <code>/plugin</code>, so you can try a setting as you change it; <code>/twilight 2700</code> sets a temperature, <code>darkroom</code> is red only, <code>off [minutes]</code> pauses it. The location goes to open-meteo.com; nothing else leaves your machine.</li>
+  <li><b>radio</b>: <code>/radio</code> opens a radio window in the terminal and the webchat, audio only, with four tabs. <i>Recommended</i> is a hand-picked list of over 100 music stations (YouTube's 24/7 channels such as Claude FM and Lofi Girl, SomaFM, Radio Paradise, FIP...), kept free of dead streams. <i>Browse</i> and <i>Search</i> open the community <a href="https://www.radio-browser.info">Radio Browser</a> directory, about 50,000 stations: browse by country, genre or language, top voted and trending, or search by name and narrow it by country, genre, language and quality (<code>/radio find jazz country:CH min:128</code>). <i>Mine</i> holds your own: <b>Add</b> keeps a directory station, <code>/radio add</code> takes an address. A station that doesn't play says why and the next one in the list is tried. The webchat plays it, on a phone too with the screen locked, and the terminal plays it in the background. With iSekur on a server the audio doesn't pass through it: your browser connects to https stations itself (YouTube and http stations still go through iSekur, and so does one your browser can't play). A favorite (<code>/radio play</code> starts it, else a random station), a volume slider, mute, and <code>R: ON</code> in the status bar. https stations need nothing on the machine iSekur runs on; http ones need ffmpeg there, and YouTube ones yt-dlp too (a station that can't play on your setup says so in its row and is skipped). The directory is a third party: what you search for and the stations you play are known to it, and <code>/plugin set radio directory off</code> leaves Browse and Search out.</li>
+  <li><b>eventshidemgr</b>: runs of joins, parts, quits, nick changes and, when you switch them on, hostname changes, mode changes, kicks and topic changes fold into one row, <code>› 3 joined, 2 left, 1 mode set</code> in the terminal and <code>⇄ 3 joined, 2 left, 1 mode set ▸</code> in the webchat. A click opens the run and folds it again, and so does leaving the tab. You pick the kinds, one setting each in the plugin's page: <code>joins</code>, <code>leaves</code>, <code>nicks</code> (on), <code>hosts</code>, <code>modes</code>, <code>kicks</code>, <code>topics</code> (off); a kind that doesn't fold stays a plain line and ends the run. Your own events and every message end a run, and a lone event stays a normal line. <code>names</code> puts the nicks in the row. In a <code>/quiet</code> tab nothing shows, as always, unless <code>quiet</code> is <code>fold</code>: then the summary rows stay there. On your screens only: the logs keep every line.</li>
+  <li><b>twilight</b>: warms the colors after dark, like f.lux or Night Shift, in the terminal and the webchat and whatever the theme. Night is sunset to sunrise where <i>you</i> are (<code>location</code>: a city, or <code>latitude,longitude</code>, so iSekur on a server in another country still follows your sun and your clock) or the hours you pick (<code>start</code>, <code>end</code>). <code>day</code> and <code>night</code> temperatures in kelvin, an extra <code>dim</code>, a <code>ramp</code> of minutes around sunset and sunrise, a <code>fade</code> (60 seconds) for switching it on or off, a manual change or the end of a pause, and <code>media</code> (on) to tint the webchat's pictures and videos too, the preview plugin's: the screen never jumps, so disabling it at night glides back to bright too. <code>/twilight</code> opens a window with a sun and a moon and a <b>Preview</b> button (<code>/twilight preview</code> sweeps day to night and back), and the same sun, moon and buttons head its page in <code>/plugin</code>, so you can try a setting as you change it; <code>/twilight 2700</code> sets a temperature, <code>darkroom</code> is red only, <code>off [minutes]</code> pauses it. The location goes to open-meteo.com; nothing else leaves your machine.</li>
 </ul>
 <p><code>/plugin available</code> lists the whole catalog.</p>
 <h3>Auto-away is a plugin now</h3>
@@ -621,8 +624,8 @@ end)</pre>
 <tr><td><code>connect</code></td><td>(none)</td><td>iSekur is about to connect to a network: the moment for <code>isekur.proxy</code></td></tr>
 <tr><td><code>lock</code></td><td>(none)</td><td>iSekur was just locked</td></tr>
 <tr><td><code>window</code></td><td><code>action index button value text</code></td><td>a click, Enter or Esc in your <code>isekur.window</code></td></tr>
-<tr><td><code>drop</code> <span class="git" title="In the git version: not in 0.5.3">git</span></td><td><code>id name size kind type e2e</code></td><td>the user gave iSekur a file in a tab where your plugin is on: send it with <code>isekur.upload</code></td></tr>
-<tr><td><code>choice</code> <span class="git" title="In the git version: not in 0.5.3">git</span></td><td><code>id index text</code></td><td>the answer to your <code>isekur.choose</code> (<code>index</code> 0: cancelled)</td></tr>
+<tr><td><code>drop</code></td><td><code>id name size kind type e2e</code></td><td>the user gave iSekur a file in a tab where your plugin is on: send it with <code>isekur.upload</code></td></tr>
+<tr><td><code>choice</code></td><td><code>id index text</code></td><td>the answer to your <code>isekur.choose</code> (<code>index</code> 0: cancelled)</td></tr>
 <tr><td><code>attach</code>, <code>detach</code></td><td>(none)</td><td>a terminal or a browser comes back, or nothing is attached any more</td></tr>
 </table>
 
@@ -653,19 +656,19 @@ end)</pre>
 <tr><td><code>isekur.nick(srv)</code></td><td>the nick the config asks for there</td></tr>
 <tr><td><code>isekur.inactive()</code></td><td>seconds since the last key, click or mouse move</td></tr>
 <tr><td><code>isekur.http(url, fn, body, opts)</code></td><td>fetches (or POSTs <code>body</code> to) an http or https URL in the background; <code>fn</code> gets status, type and body. Private and local addresses are refused</td></tr>
-<tr><td><code>isekur.json_decode(text)</code> <span class="git" title="In the git version: not in 0.5.3">git</span></td><td>the Lua value of a JSON text</td></tr>
+<tr><td><code>isekur.json_decode(text)</code></td><td>the Lua value of a JSON text</td></tr>
 <tr><td><code>isekur.embed(srv, target, id, t)</code></td><td>shows a link card, picture, audio or video under a message</td></tr>
 <tr><td><code>isekur.proxy(srv, url)</code></td><td>in a <code>connect</code> handler: connect through a SOCKS, HTTP or SSH proxy</td></tr>
-<tr><td><code>isekur.upload(id, opts, fn)</code> <span class="git" title="In the git version: not in 0.5.3">git</span></td><td>sends the file of a <code>drop</code> event to an https URL</td></tr>
-<tr><td><code>isekur.choose{...}</code> <span class="git" title="In the git version: not in 0.5.3">git</span></td><td>asks the user to pick a row, with an optional text field; answered by the <code>choice</code> event</td></tr>
-<tr><td><code>isekur.copy(text)</code> <span class="git" title="In the git version: not in 0.5.3">git</span></td><td>puts text in the clipboard</td></tr>
+<tr><td><code>isekur.upload(id, opts, fn)</code></td><td>sends the file of a <code>drop</code> event to an https URL</td></tr>
+<tr><td><code>isekur.choose{...}</code></td><td>asks the user to pick a row, with an optional text field; answered by the <code>choice</code> event</td></tr>
+<tr><td><code>isekur.copy(text)</code></td><td>puts text in the clipboard</td></tr>
 <tr><td><code>isekur.window{...}</code></td><td>opens or updates your window (list, buttons, tabs, search, slider) in the terminal and the webchat</td></tr>
-<tr><td><code>isekur.panel{...}</code> <span class="git" title="In the git version: not in 0.5.3">git</span></td><td>status lines and buttons at the top of your plugin's configure page</td></tr>
+<tr><td><code>isekur.panel{...}</code></td><td>status lines and buttons at the top of your plugin's configure page</td></tr>
 <tr><td><code>isekur.view{...}</code></td><td>the focus view: only the chat, in a column in the middle</td></tr>
 <tr><td><code>isekur.screen(fn, fps)</code><br><code>isekur.put(x, y, text, color)</code></td><td>a screensaver, drawn frame by frame</td></tr>
 <tr><td><code>isekur.lock()</code></td><td>locks iSekur, when a lock password is set</td></tr>
-<tr><td><code>isekur.fold(on)</code> <span class="git" title="In the git version: not in 0.5.3">git</span></td><td>folds runs of joins, parts and quits into one row</td></tr>
-<tr><td><code>isekur.tint{...}</code> <span class="git" title="In the git version: not in 0.5.3">git</span></td><td>tints every color of the terminal and the webchat, fading in and out</td></tr>
+<tr><td><code>isekur.fold(on)</code></td><td>folds runs of joins, parts and quits into one row</td></tr>
+<tr><td><code>isekur.tint{...}</code></td><td>tints every color of the terminal and the webchat, fading in and out</td></tr>
 <tr><td><code>isekur.nick_color(srv, nick)</code><br><code>isekur.nicklist_colors(on)</code></td><td>the color the chat gives a nick; the user list in those colors</td></tr>
 <tr><td><code>isekur.radio(url, opts)</code><br><code>isekur.radio_volume(percent)</code><br><code>isekur.radio_mute(on)</code></td><td>plays an audio stream, and sets its volume or mutes it</td></tr>
 <tr><td><code>isekur.name</code><br><code>isekur.api</code></td><td>the plugin's name; the API version</td></tr>
@@ -727,7 +730,7 @@ end)</pre>
 <h3>A network on a legacy charset</h3>
 <p>A network that isn't on UTF-8 yet: <code>/set server.sekurnet.encoding iso-8859-9</code>, any name <code>iconv</code> knows, then reconnect. Inside iSekur everything stays UTF-8; a character the charset can't write goes out as <code>?</code>. <code>/servers sekurnet</code>, or <b>Edit network...</b> in a server tab's menu, opens the settings at that network.</p>
 <h3>IRC over WebSocket</h3>
-<p>For a network that only listens that way, or sits behind an HTTPS proxy, give <code>/server</code> a URL: <code>/server wss://irc.sekurnet.org/ws</code>. The scheme says whether it is TLS, and the URL gives the port (443 or 80 without one) and the path. If the server wants one kind of frame, <code>-wsproto text</code> or <code>binary</code> (<code>server.name.ws_protocol</code>) <span class="git" title="In the git version: not in 0.5.3">git</span> picks it; a network with a legacy charset wants <code>binary</code>.</p>
+<p>For a network that only listens that way, or sits behind an HTTPS proxy, give <code>/server</code> a URL: <code>/server wss://irc.sekurnet.org/ws</code>. The scheme says whether it is TLS, and the URL gives the port (443 or 80 without one) and the path. If the server wants one kind of frame, <code>-wsproto text</code> or <code>binary</code> (<code>server.name.ws_protocol</code>) picks it; a network with a legacy charset wants <code>binary</code>.</p>
 <h3>A self-signed IRC server</h3>
 <p><code>/server host 6697 -tls -noverify</code> skips the certificate check. Only use it for a server you trust.</p>
 <h3>Still stuck?</h3>
