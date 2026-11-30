@@ -715,6 +715,8 @@ end)</pre>
 <tr><td><code>-a</code>, <code>--attach</code></td><td>Bring a detached iSekur back to this terminal. With none running for that config, a new one starts.</td></tr>
 <tr><td><code>-l</code>, <code>--list</code></td><td>List the running iSekurs, each with the command that attaches it</td></tr>
 <tr><td><code>--web</code>, <code>--no-web</code></td><td>Start the webchat, or don't, whatever <code>[web] autostart</code> says</td></tr>
+<tr><td><code>--safe</code></td><td><span class="git">git</span> Start clean when something goes wrong: the <code>nocolor</code> theme and no plugins, for this run only. The config isn't changed, so <code>/plugin disable</code> or <code>/theme</code> can fix it from inside. <code>/restart</code> drops it; with an iSekur already running for that config it refuses to start.</td></tr>
+<tr><td><code>--noautoconnect</code></td><td><span class="git">git</span> Start without connecting to any network, whatever <code>autoconnect</code> says (<code>/connect</code> connects one). Alone or with <code>--safe</code>, and like it dropped by <code>/restart</code> and refused while one is running.</td></tr>
 <tr><td><code>--bnc</code></td><td>Run in the background as a <a href="#bnc">bouncer</a> only: no terminal, no webchat (<code>--web</code> adds it). Needs <code>[bnc] user</code> and <code>password_hash</code></td></tr>
 <tr><td><code>--hash-password</code></td><td>Read a password and print a <code>password_hash</code> line (<code>[web]</code> or <code>[bnc]</code>)</td></tr>
 <tr><td><code>--check</code></td><td>List the config's problems (unknown keys, values a key can't take) and exit, with status 1 if there are any. <code>/checkconf</code> does the same inside iSekur</td></tr>
