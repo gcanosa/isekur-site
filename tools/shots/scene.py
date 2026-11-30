@@ -157,7 +157,7 @@ if mode == "chat":
 elif mode == "ui":
     start("catppuccin-mocha", 26); chat()
     typ("/theme"); time.sleep(0.5)
-    for _ in range(3): keys("Down")
+    for _ in range(4): keys("Down")  # dayfox
     cap("theme-picker"); keys("Escape"); time.sleep(0.5)
     typ("/set"); time.sleep(0.5)
     keys("Down"); keys("Down"); keys("Down")
