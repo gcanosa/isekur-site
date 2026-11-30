@@ -1,10 +1,11 @@
-# ans2html.py capture.ans theme > out.html : a tmux capture-pane -e dump as a macOS-style terminal window
+# ans2html.py capture.ans theme[.theme path] > out.html : a tmux capture-pane -e dump as a macOS-style terminal window
 import sys, re, html, os, getpass
 src = open(sys.argv[1]).read()
 src = re.sub(r"\x1b\]8;[^\x1b\x07]*(\x1b\\|\x07)", "", src)  # OSC 8 links
 src = src.replace(f"Attached: {getpass.getuser()},", "Attached: iSekur,")  # the login name stays out of the public shots
-th = open(os.path.join(os.environ.get("ISEKUR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../iSekur")), "themes", sys.argv[2] + ".theme")).read()
-dfg, dbg = re.search(r"^default\s*=\s*(#\w+)\s+(#\w+)", th, re.M).groups()
+path = sys.argv[2] if sys.argv[2].endswith(".theme") else os.path.join(os.environ.get("ISEKUR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../iSekur")), "themes", sys.argv[2] + ".theme")
+m = re.search(r"^default\s*=\s*(#\w+)\s+(#\w+)", open(path).read(), re.M)
+dfg, dbg = m.groups() if m else ("#d0d0d0", "#111111")  # "default default" (default, nocolor): a dark terminal's own
 P16 = ["#000000","#cd0000","#00cd00","#cdcd00","#0000ee","#cd00cd","#00cdcd","#e5e5e5",
        "#7f7f7f","#ff0000","#00ff00","#ffff00","#5c5cff","#ff00ff","#00ffff","#ffffff"]
 def c256(n):

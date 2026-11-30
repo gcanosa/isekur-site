@@ -108,6 +108,7 @@ nick = neo
 altnick = neo_
 realname = Thomas A.
 theme = {theme}
+theme_dir = {os.environ.get("SHOT_THEME_DIR", "themes")}
 colors = truecolor
 show_guide = off
 check_updates = off
@@ -133,14 +134,14 @@ password_hash = {HASH}
         if "#secret" in tmux("capture-pane", "-t", "s", "-p"): break
     time.sleep(1)
 
-def chat():
+def chat(theme="neon"):
     keys("M-3"); time.sleep(0.5); keys("M-4"); time.sleep(0.3)
     say("morpheus", "morning all, coffee is on")
     say("tank", "just pushed the read marker and daily log rotation")
     say("switch", f"{C}09CI{O} is green on linux, macos, freebsd {B}and{B} cygwin")
     act("dozer", "tries the webchat from his phone")
     say("niobe", "the webchat even keeps the tabs in sync, nice")
-    say("morpheus", f"neo: the {C}13neon{O} theme looks great on your screen?")
+    say("morpheus", f"neo: the {C}13{theme}{O} theme looks great on your screen?")
     say("apoc", f"{C}04r{C}07a{C}08i{C}09n{C}12b{C}02o{C}06w{O} mIRC colors render in true color too")
     say("tank", "anyone still running a 486 here?", "#retro")
     time.sleep(0.4); keys("M-3"); pump()
@@ -153,7 +154,7 @@ def chat():
 mode = sys.argv[1]
 if mode == "chat":
     for th in sys.argv[2:]:
-        start(th, 22); chat(); cap(f"chat-{th}"); stop()
+        start(th, 22); chat(th); cap(f"chat-{th}"); stop()
 elif mode == "ui":
     start("catppuccin-mocha", 26); chat()
     typ("/theme"); time.sleep(0.5)
