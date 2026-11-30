@@ -512,6 +512,7 @@ nick_width     = 12          <span class="c"># mirc: 0, with nick_brackets = &lt
 separator      = │
 timestamp      = %H:%M
 <span class="c"># mirc also sets: font = Fixedsys, ... (the webchat's font) and window = win95 (its dialogs: mac | win95)</span></pre>
+<p>More themes are made by people who use iSekur, in their own repository: <a href="https://github.com/gcanosa/isekur-themes">github.com/gcanosa/isekur-themes</a>. Each theme there is a file you copy into <code>~/.config/isekur/themes/</code>, then pick with <code>/theme name</code>. The repository's README has the format, what's valid, and how to send one by pull request; <code>python3 check.py</code> there checks a theme the way iSekur reads it.</p>
 
 <h2 id="plugins">Plugins and scripting</h2>
 <p>iSekur runs plugins written in <a href="https://www.lua.org/manual/5.4/">Lua 5.4</a>. The Lua interpreter is built into iSekur, so there's nothing else to install. Plugins are optional: none is installed until you ask for one. Features that only some people want, like auto-away, live in plugins instead of in iSekur itself.</p>
