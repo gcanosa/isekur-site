@@ -333,6 +333,20 @@ ssh -t host isekur --attach   <span class="c"># another machine's iSekur, in you
 <h3>Another machine</h3>
 <p><code>ssh -t host isekur --attach</code> shows the iSekur running on another machine in your terminal; <kbd>Alt+D</kbd> there detaches it, leaves it running and ends the ssh session. If ssh doesn't find <code>isekur</code> there (Homebrew on a Mac, for one), go through a login shell: <code>ssh -t host '$SHELL -lc "isekur --attach"'</code>. With several there, <code>isekur -c config --attach</code> picks one and <code>ssh host isekur --list</code> shows which run.</p>
 <div class="tip warn">On Linux servers where systemd kills your processes at logout (<code>KillUserProcesses=yes</code>), run <code>loginctl enable-linger $USER</code> once, or iSekur stops when you log out. Detaching isn't available on Cygwin.</div>
+<h3>As a service</h3>
+<p><span class="git">git</span> <code>--daemon</code> forks into the background, which init systems and containers don't want. <code>--foreground</code> (<code>-f</code>) is the same headless iSekur that stays in the process it was started from and logs to stdout and stderr (the webchat needs <code>[web] user</code> and <code>password_hash</code>, as with <code>--daemon</code>). A <code>SIGTERM</code> quits every network cleanly. <code>--bnc --foreground</code> runs just the <a href="#bnc">bouncer</a>.</p>
+<pre>[Unit]
+Description=iSekur
+After=network-online.target
+
+[Service]
+User=irc
+ExecStart=/usr/local/bin/isekur --foreground
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target</pre>
+<p><code>isekur --stop</code> quits whichever one runs for that config, from a script too (it asks for the <code>/lock</code> password when there is one, or reads it from a pipe).</p>
 <p>While nothing is attached, the <a href="#plugins">autoaway plugin</a> marks you away (<code>/plugin install autoaway</code>). On a server with <code>draft/pre-away</code>, <code>/set pre_away on</code> marks you away from the first moment of a reconnect that happens while you're detached, and clears it when you attach. When iSekur joins a channel it catches up on what you missed through IRCv3 chathistory, if the server supports it. A private chat you close stays closed, after a restart too, until they write again; <span class="git">git</span> restored lines from earlier days say which day they're from. <span class="git">git</span> With <code>draft/event-playback</code> the joins, parts, quits, kicks, nick, mode and topic changes you missed show too; they count in <code>history_fetch</code>.</p>
 
 <h2 id="backup">Backup, move and restart</h2>
@@ -403,7 +417,7 @@ password_hash = pbkdf2$sha256$...   <span class="c"># /bnc password, or isekur -
 cert          =                     <span class="c"># empty: a self-signed bnc.crt next to the config</span>
 key           =
 backlog       = 50                  <span class="c"># lines of each tab a client gets on connect</span></pre>
-<p><code>isekur --bnc</code> runs it in the background as the bouncer only, with no terminal and no webchat (<code>--web</code> adds it; <code>--attach</code> still works). <code>/bnc</code> shows where it listens and who's connected, and the console tab logs every client that comes, goes or gets the password wrong.</p>
+<p><code>isekur --bnc</code> runs it in the background as the bouncer only, with no terminal and no webchat (<code>--web</code> adds it; <code>--attach</code> still works). <span class="git">git</span> <code>--bnc --foreground</code> keeps it in the foreground for systemd or Docker, and <code>--no-bnc</code> starts iSekur without the BNC whatever <code>[bnc] autostart</code> says. <code>/bnc</code> shows where it listens and who's connected, and the console tab logs every client that comes, goes or gets the password wrong.</p>
 <div class="tip">With TLS and no <code>cert</code>/<code>key</code>, clients have to skip the certificate check. Point <code>cert</code>/<code>key</code> at a real certificate (Let's Encrypt, <code>tailscale cert</code>) and they can verify it.</div>
 <h3>Connect a client</h3>
 <p>Each connection is one network, picked by the server password <code>user/network:password</code>: <code>me/sekurnet:secret</code> for <code>[server.sekurnet]</code>. With only one network, <code>me:secret</code> is enough.</p>
