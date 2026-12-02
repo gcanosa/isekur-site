@@ -325,6 +325,7 @@ Alt+D / /detach     <span class="c"># back to the shell: still connected, still 
 isekur --attach     <span class="c"># back again, from this or any other terminal or SSH login</span>
 isekur --daemon     <span class="c"># start in the background without attaching</span>
 isekur --list       <span class="c"># the ones running, and the command that attaches each</span>
+isekur --stop       <span class="c"># quit the running one (asks the lock password, if there is one)</span>
 ssh -t host isekur --attach   <span class="c"># another machine's iSekur, in your terminal</span></pre>
 <p>Closing the terminal or losing the SSH connection detaches too; only <code>/quit</code> really ends it. One terminal is attached at a time.</p>
 <h3>Several sessions</h3>
@@ -710,17 +711,23 @@ end)</pre>
 <h2 id="cli">Command line</h2>
 <table>
 <tr><th>Option</th><th>What it does</th></tr>
-<tr><td><code>-c file</code></td><td>Use <code>file</code> instead of <code>~/.config/isekur/isekur.conf</code></td></tr>
+<tr><td><code>-c file</code>, <code>--config file</code></td><td>Use <code>file</code> instead of <code>~/.config/isekur/isekur.conf</code> (<span class="git">git</span> <code>--config</code>, also as <code>--config=file</code>)</td></tr>
 <tr><td><code>-d</code>, <code>--daemon</code></td><td>Start in the background without a terminal. Attach with <code>--attach</code> or the webchat, which this mode always starts. Output goes to <code>isekur.log</code> next to the config.</td></tr>
+<tr><td><code>-f</code>, <code>--foreground</code></td><td><span class="git">git</span> Like <code>--daemon</code> but without forking: iSekur stays in the process it was started from and logs to stdout and stderr. For systemd, Docker and launchd, which want the service to stay in the foreground.</td></tr>
 <tr><td><code>-a</code>, <code>--attach</code></td><td>Bring a detached iSekur back to this terminal. With none running for that config, a new one starts.</td></tr>
 <tr><td><code>-l</code>, <code>--list</code></td><td>List the running iSekurs, each with the command that attaches it</td></tr>
+<tr><td><code>--stop</code></td><td><span class="git">git</span> Quit the iSekur running for that config and wait until it's gone. With a <code>/lock</code> password it asks for it first.</td></tr>
+<tr><td><code>-s address</code>, <code>-j #channels</code>, <code>--tls</code></td><td><span class="git">git</span> Connect to a server for this run only, and join channels on it: <code>isekur -s irc.sekurnet.org:6697 --tls -j '#iSekur'</code>. The same as a URL: <code>isekur ircs://irc.sekurnet.org/#iSekur</code> (<code>ircs://</code> is TLS). Like <code>/server</code> without <code>-save</code>: nothing is written to the config. A server of your config with that address is used instead of a second connection. Refused while an iSekur is running for that config.</td></tr>
 <tr><td><code>--web</code>, <code>--no-web</code></td><td>Start the webchat, or don't, whatever <code>[web] autostart</code> says</td></tr>
+<tr><td><code>--no-bnc</code></td><td><span class="git">git</span> Don't start the BNC, whatever <code>[bnc] autostart</code> says</td></tr>
 <tr><td><code>--safe</code></td><td><span class="git">git</span> Start clean when something goes wrong: the <code>nocolor</code> theme and no plugins, for this run only. The config isn't changed, so <code>/plugin disable</code> or <code>/theme</code> can fix it from inside. <code>/restart</code> drops it; with an iSekur already running for that config it refuses to start.</td></tr>
 <tr><td><code>--noautoconnect</code></td><td><span class="git">git</span> Start without connecting to any network, whatever <code>autoconnect</code> says (<code>/connect</code> connects one). Alone or with <code>--safe</code>, and like it dropped by <code>/restart</code> and refused while one is running.</td></tr>
 <tr><td><code>--bnc</code></td><td>Run in the background as a <a href="#bnc">bouncer</a> only: no terminal, no webchat (<code>--web</code> adds it). Needs <code>[bnc] user</code> and <code>password_hash</code></td></tr>
 <tr><td><code>--hash-password</code></td><td>Read a password and print a <code>password_hash</code> line (<code>[web]</code> or <code>[bnc]</code>)</td></tr>
 <tr><td><code>--check</code></td><td>List the config's problems (unknown keys, values a key can't take) and exit, with status 1 if there are any. <code>/checkconf</code> does the same inside iSekur</td></tr>
-<tr><td><code>-v</code>, <code>--version</code></td><td>Print the version</td></tr>
+<tr><td><code>--print-config</code></td><td><span class="git">git</span> Print a fresh config file, every setting with its comment, and exit: <code>isekur --print-config &gt; ~/.config/isekur/isekur.conf</code></td></tr>
+<tr><td><code>-h</code>, <code>--help</code></td><td><span class="git">git</span> The options, and exit 0 (a wrong option prints them to stderr and exits 2)</td></tr>
+<tr><td><code>-v</code>, <code>--version</code></td><td>Print the version. <span class="git">git</span> On a color terminal it comes with the banner, the links and what iSekur runs on; piped, with <code>NO_COLOR</code> set or on a dumb terminal it is plain text whose first line is just the version.</td></tr>
 </table>
 <p><code>man isekur</code> has all of this offline.</p>
 
