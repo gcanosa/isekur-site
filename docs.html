@@ -329,7 +329,7 @@ isekur --stop       <span class="c"># quit the running one (asks the lock passwo
 ssh -t host isekur --attach   <span class="c"># another machine's iSekur, in your terminal</span></pre>
 <p>Closing the terminal or losing the SSH connection detaches too; only <code>/quit</code> really ends it. One terminal is attached at a time.</p>
 <h3>Several sessions</h3>
-<p>Run one per config file: <code>isekur -c ~/.config/isekur/work.conf</code>, then <kbd>Alt+D</kbd> and <code>isekur -c ~/.config/isekur/fun.conf</code>. <code>isekur -c work.conf --attach</code> picks one. Each one uses a socket next to its config, named after it (<code>work.sock</code>), and logs background output to <code>work.log</code>.</p>
+<p>Run one per config file: <code>isekur -c ~/.config/isekur/work.conf</code>, then <kbd>Alt+D</kbd> and <code>isekur -c ~/.config/isekur/fun.conf</code>. <code>isekur -c work.conf --attach</code> picks one. Each one uses a socket next to its config, named after it (<code>work.sock</code>), and keeps its run log in <code>work.log</code>.</p>
 <h3>Another machine</h3>
 <p><code>ssh -t host isekur --attach</code> shows the iSekur running on another machine in your terminal; <kbd>Alt+D</kbd> there detaches it, leaves it running and ends the ssh session. If ssh doesn't find <code>isekur</code> there (Homebrew on a Mac, for one), go through a login shell: <code>ssh -t host '$SHELL -lc "isekur --attach"'</code>. With several there, <code>isekur -c config --attach</code> picks one and <code>ssh host isekur --list</code> shows which run.</p>
 <div class="tip warn">On Linux servers where systemd kills your processes at logout (<code>KillUserProcesses=yes</code>), run <code>loginctl enable-linger $USER</code> once, or iSekur stops when you log out. Detaching isn't available on Cygwin.</div>
@@ -726,7 +726,7 @@ end)</pre>
 <table>
 <tr><th>Option</th><th>What it does</th></tr>
 <tr><td><code>-c file</code>, <code>--config file</code></td><td>Use <code>file</code> instead of <code>~/.config/isekur/isekur.conf</code> (<span class="git">git</span> <code>--config</code>, also as <code>--config=file</code>)</td></tr>
-<tr><td><code>-d</code>, <code>--daemon</code></td><td>Start in the background without a terminal. Attach with <code>--attach</code> or the webchat, which this mode always starts. Output goes to <code>isekur.log</code> next to the config.</td></tr>
+<tr><td><code>-d</code>, <code>--daemon</code></td><td>Start in the background without a terminal. Attach with <code>--attach</code> or the webchat, which this mode always starts. Its run log goes to <code>isekur.log</code> next to the config: <span class="git">git</span> a timestamped line for start and stop (and why), servers connecting and dropping, attaches, the webchat and BNC, console errors and crashes.</td></tr>
 <tr><td><code>-f</code>, <code>--foreground</code></td><td><span class="git">git</span> Like <code>--daemon</code> but without forking: iSekur stays in the process it was started from and logs to stdout and stderr. For systemd, Docker and launchd, which want the service to stay in the foreground.</td></tr>
 <tr><td><code>-a</code>, <code>--attach</code></td><td>Bring a detached iSekur back to this terminal. With none running for that config, a new one starts.</td></tr>
 <tr><td><code>-l</code>, <code>--list</code></td><td>List the running iSekurs, each with the command that attaches it</td></tr>
