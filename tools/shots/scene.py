@@ -31,7 +31,9 @@ def _pipe(a, b, tag):
         except OSError: d = b""
         if not d: break
         for l in d.decode(errors="replace").splitlines(): f.write(tag + l + "\n")
-        f.flush(); b.sendall(d)
+        f.flush()
+        try: b.sendall(d)
+        except OSError: break  # the other side closed at the end of a scene
     a.close(); b.close()
 def _accept():
     while True:
