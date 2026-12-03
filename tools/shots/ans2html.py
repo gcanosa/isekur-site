@@ -61,6 +61,6 @@ html,body{{margin:0;background:transparent}}
 .win{{border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.28);background:{dbg};width:802px}}
 .tb{{height:30px;background:#26252e;position:relative;font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#c9c9d1;text-align:center;line-height:30px}}
 .tb i{{position:absolute;top:9px;width:12px;height:12px;border-radius:50%}}
-.t{{padding:10px 11px 12px;font:13px/17px ui-monospace,"SF Mono",Menlo,monospace}}
+.t{{padding:10px 11px 12px;font:13px/17px ui-monospace,"SF Mono",Menlo,"DejaVu Sans Mono",monospace}}
 .l{{white-space:pre;height:17px}}
 </style><body><div id="shot"><div class="win"><div class="tb"><i style="left:13px;background:#ff5f57"></i><i style="left:33px;background:#febc2e"></i><i style="left:53px;background:#28c840"></i>isekur</div><div class="t">{body}</div></div></div>""")

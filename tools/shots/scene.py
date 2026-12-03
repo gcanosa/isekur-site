@@ -5,7 +5,7 @@ sys.path.insert(0, os.environ.get("SEKURIRCD", CODE + "/sekurircd") + "/tests/it
 from harness import Server, Client
 HERE = os.path.dirname(os.path.abspath(__file__))
 ISK = os.environ.get("ISEKUR", CODE + "/iSekur")
-TMUX = ["/opt/homebrew/bin/tmux", "-L", "iskshot"]
+TMUX = [os.environ.get("SHOT_TMUX", "/opt/homebrew/bin/tmux"), "-L", "iskshot"]  # CI (isekur-themes): /usr/bin/tmux
 C = "\x03"; B = "\x02"; O = "\x0f"
 HASH = "pbkdf2$sha256$200000$rN4UvnbV7WAxmxQq/JgxkA==$vV4biqDvfNxWzUO6h0CYLACPNERvdWayUApM1d2zBOM="
 
@@ -53,8 +53,8 @@ def say(n, text, ch="#isekur"):
 def act(n, text): say(n, f"\x01ACTION {text}\x01")
 
 import base64, hashlib
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 def seal(pw, text, ch="#secret"):  # what /e2e #secret sends (src/e2e.cpp)
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM  # here: the theme shots (chat) don't need it
     k = hashlib.scrypt(pw.encode(), salt=b"isekur-chan:" + ch.encode(), n=1 << 15, r=8, p=1, maxmem=128 << 20, dklen=32)
     nonce = os.urandom(12)
     return "+iSE " + base64.b64encode(nonce + AESGCM(k).encrypt(nonce, text.encode(), ch.encode())).decode()
