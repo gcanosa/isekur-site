@@ -553,6 +553,7 @@ timestamp      = %H:%M
 /plugin enable seen@sekurnet/#isekur      <span class="c"># only in that channel</span>
 /plugin set autoaway message Gone fishing
 /plugin set autoaway@sekurnet idle 15     <span class="c"># 15 minutes idle, on sekurnet only</span>
+/plugin set autoaway grace 30              <span class="c"># idle 0: away 30s after nothing is attached</span>
 /plugin set autoaway message              <span class="c"># empty: back to the default</span></pre>
 <p>Each change is written to the config right away, one section per scope. You can also edit these sections by hand and run <code>/reload</code>:</p>
 <pre>[plugin.autoaway]                 <span class="c"># everywhere</span>
