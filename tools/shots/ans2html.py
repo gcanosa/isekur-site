@@ -63,4 +63,5 @@ html,body{{margin:0;background:transparent}}
 .tb i{{position:absolute;top:9px;width:12px;height:12px;border-radius:50%}}
 .t{{padding:10px 11px 12px;font:13px/17px ui-monospace,"SF Mono",Menlo,"DejaVu Sans Mono",monospace}}
 .l{{white-space:pre;height:17px}}
+.l span{{display:inline-block;height:17px;vertical-align:top}}
 </style><body><div id="shot"><div class="win"><div class="tb"><i style="left:13px;background:#ff5f57"></i><i style="left:33px;background:#febc2e"></i><i style="left:53px;background:#28c840"></i>isekur</div><div class="t">{body}</div></div></div>""")
