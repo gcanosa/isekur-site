@@ -559,6 +559,7 @@ timestamp      = %H:%M
 /plugin set autoaway message Gone fishing
 /plugin set autoaway@sekurnet idle 15     <span class="c"># 15 minutes idle, on sekurnet only</span>
 /plugin set autoaway grace 30              <span class="c"># idle 0: away 30s after nothing is attached</span>
+/plugin set autoaway mouse on              <span class="c"># moving the mouse counts too (off: typing, clicks, scrolling)</span>
 /plugin set autoaway message              <span class="c"># empty: back to the default</span></pre>
 <p>Each change is written to the config right away, one section per scope. You can also edit these sections by hand and run <code>/reload</code>:</p>
 <pre>[plugin.autoaway]                 <span class="c"># everywhere</span>
@@ -676,7 +677,7 @@ end)</pre>
 <tr><td><code>isekur.servers()</code><br><code>isekur.channels(srv)</code></td><td>the connected networks; the channels you're in on one</td></tr>
 <tr><td><code>isekur.me(srv)</code><br><code>isekur.rank(srv, chan, nick)</code></td><td>your nick there (nil when not connected); a nick's prefix in a channel (<code>"@"</code>, <code>"+"</code>, <code>""</code>, or nil if it isn't there)</td></tr>
 <tr><td><code>isekur.away(srv)</code><br><code>isekur.attached()</code></td><td>whether you're away there; whether a terminal or a browser is attached</td></tr>
-<tr><td><code>isekur.idle()</code><br><code>isekur.detached_for()</code><br><code>isekur.time()</code></td><td>seconds since you last typed; seconds since anything was attached (0 while attached); Unix time</td></tr>
+<tr><td><code>isekur.idle()</code><br><code>isekur.detached_for()</code><br><code>isekur.time()</code></td><td>seconds since you last typed, clicked or scrolled; seconds since anything was attached (0 while attached); Unix time</td></tr>
 <tr><td><code>isekur.sort_tabs()</code></td><td>each network's tabs together, status tab first, then by name. <code>true</code> if the order changed. A tab the user <code>/move</code>d (or dragged) keeps its place, also after a restart</td></tr>
 <tr><td><code>isekur.platform()</code><br><code>isekur.which(name)</code></td><td>the system's name in lowercase (<code>"darwin"</code>, <code>"linux"</code>...); a program's full path on PATH, or nil</td></tr>
 <tr><td><code>isekur.sysinfo()</code></td><td>this machine as a table: <code>host</code>, <code>os</code>, <code>kernel</code>, <code>arch</code>, <code>distro</code>, <code>cpu</code>, <code>cores</code>, <code>uptime</code> (seconds), <code>load</code> (<code>{1, 5, 15 minutes}</code>), <code>mem_total</code>, <code>mem_free</code>, <code>disk_total</code>, <code>disk_free</code> (bytes) and <code>battery</code> (0-100); a fact the system won't say is left out. API 19</td></tr>
@@ -684,7 +685,7 @@ end)</pre>
 <tr><td><code>isekur.speak_web(text, lang)</code></td><td>the webchat says <code>text</code> aloud in the browser, in language <code>lang</code></td></tr>
 <tr><td><code>isekur.theme()</code></td><td>the loaded theme's colors as <code>0xRRGGBB</code>: <code>name</code>, <code>fg</code>, <code>bg</code> (nil: the terminal's own), <code>hilight</code>, <code>timestamp</code> and the list <code>nicks</code></td></tr>
 <tr><td><code>isekur.nick(srv)</code></td><td>the nick the config asks for there</td></tr>
-<tr><td><code>isekur.inactive()</code></td><td>seconds since the last key, click or mouse move</td></tr>
+<tr><td><code>isekur.inactive()</code></td><td>seconds since the last key, click or mouse move (<code>isekur.idle()</code> leaves out the mouse only moving)</td></tr>
 <tr><td><code>isekur.http(url, fn, body, opts)</code></td><td>fetches (or POSTs <code>body</code> to) an http or https URL in the background; <code>fn</code> gets status, type and body. Private and local addresses are refused</td></tr>
 <tr><td><code>isekur.json_decode(text)</code></td><td>the Lua value of a JSON text</td></tr>
 <tr><td><code>isekur.embed(srv, target, id, t)</code></td><td>shows a link card, picture, audio or video under a message</td></tr>
