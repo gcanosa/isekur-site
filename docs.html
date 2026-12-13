@@ -161,6 +161,7 @@ figure.shot figcaption code{font-size:.9em}
   <b>Start</b>
   <a href="#install">Install</a>
   <a href="#first-start">First start</a>
+  <a href="#first-network">Your first network</a>
   <a href="#guide">First steps guide</a>
   <b>Using iSekur</b>
   <a href="#screen">The screen</a>
@@ -192,6 +193,7 @@ figure.shot figcaption code{font-size:.9em}
   <p>In iSekur itself, <code>/help</code> lists the commands, <code>/help command</code> explains one, <code>/guide</code> opens the tutorial and <code>/set</code> opens the settings window. The <a href="#guide">guide</a>, <a href="#commands">command</a> and <a href="#settings">settings</a> sections below come straight from those, so they match the app.</p>
   <div class="cards">
     <a href="#install">Install<span>Homebrew, packages or source</span></a>
+    <a href="#first-network">Your first network<span>Connect and save it, step by step</span></a>
     <a href="#guide">First steps<span>The tutorial, one short page at a time</span></a>
     <a href="#webchat">Webchat<span>Your session in a browser or on a phone</span></a>
     <a href="#bnc">BNC<span>irssi, weechat, mIRC or another iSekur on your session</span></a>
@@ -226,7 +228,46 @@ man isekur</pre>
 <p>The first start also opens the <a href="#guide">first steps guide</a> in a <code>*guide</code> tab. Its "Don't show this at startup" box sets <code>show_guide = off</code>, and <code>/guide</code> opens it again.</p>
 <p>A network you add with <code>/server</code> is temporary: it stays out of <code>/servers</code> and the config, <code>/save</code> leaves it out, and it is gone at the next start. <code>-save</code> keeps it (written at once), as do <code>/server name -save</code> for one already open, <code>/autojoin snap</code> and <code>/login</code>.</p>
 <figure class="shot"><a href="img/doc-welcome.png" target="_blank" rel="noopener"><img width="1718" height="1028" src="img/doc-welcome.png" alt="The iSekur welcome tab with the banner" loading="lazy"></a><figcaption>The cmd tab after starting: the banner in the theme's colors, the <code>/guide</code> hint and where the webchat listens</figcaption></figure>
-<div class="tip">The quickest way in: <code>/server irc.sekurnet.org 6697 -tls -name sekurnet</code>, then <code>/join #iSekur</code>. That's iSekur's own channel, for help and feedback. To keep the network: <code>/server sekurnet -save</code>.</div>
+
+<h2 id="first-network">Connect to your first network</h2>
+<p>From an iSekur you have just installed to a network that is saved and comes back by itself. The example is SekurNet, where iSekur's own channel is; for another network change the address and the name. Do it with commands, in the terminal's window or in the webchat: the result is the same.</p>
+<pre>/set nick neo                                                 <span class="c"># 1. your nick</span>
+/save
+/server irc.sekurnet.org 6697 -tls -name sekurnet -save       <span class="c"># 2. connect, and keep the network</span>
+/join #iSekur                                                 <span class="c"># 3. join a channel</span>
+/autojoin add                                                 <span class="c"># 4. join it every time</span></pre>
+<h3 id="first-commands">With commands, step by step</h3>
+<p><b>1. Pick your nick.</b> Type <code>/set nick neo</code>, with the nick you want, then <code>/save</code>. Without this it is your login name on the computer.</p>
+<p><b>2. Connect and save.</b> Type the line below and press <kbd>Enter</kbd>.</p>
+<pre>/server irc.sekurnet.org 6697 -tls -name sekurnet -save</pre>
+<table>
+<tr><th>Part</th><th>What it is</th></tr>
+<tr><td><code>irc.sekurnet.org</code></td><td>The server's address, from the network's website</td></tr>
+<tr><td><code>6697</code></td><td>The port: 6697 is the usual one with TLS, 6667 without</td></tr>
+<tr><td><code>-tls</code></td><td>Encrypts the connection; leave it out only if the network has no TLS</td></tr>
+<tr><td><code>-name sekurnet</code></td><td>Your short name for it, for <code>/connect sekurnet</code> and its settings</td></tr>
+<tr><td><code>-save</code></td><td>Writes it to the config now. Without it the network is gone at the next start</td></tr>
+</table>
+<figure class="shot"><a href="img/doc-first-server.png" target="_blank" rel="noopener"><img width="1718" height="1028" src="img/doc-first-server.png" alt="A new iSekur with the /server command typed in the input line" loading="lazy"></a><figcaption>The command goes in the input line at the bottom</figcaption></figure>
+<p>The network gets its own tab. <code>sekurnet saved</code> says it is in the config, and the server's welcome says you are in.</p>
+<figure class="shot"><a href="img/doc-first-connected.png" target="_blank" rel="noopener"><img width="1718" height="1028" src="img/doc-first-connected.png" alt="The server tab: sekurnet saved, connecting, and the welcome from the server" loading="lazy"></a><figcaption>Saved, connecting, then the welcome</figcaption></figure>
+<p><b>3. Join a channel.</b> <code>/join #iSekur</code> opens it in a new tab. What you type without a <code>/</code> is said there. <kbd>Alt+1</kbd>, <kbd>Alt+2</kbd>... change tabs.</p>
+<p><b>4. Join it every time.</b> <code>/autojoin add</code> in the channel's tab adds it to the network's list, saved at once.</p>
+<figure class="shot"><a href="img/doc-first-join.png" target="_blank" rel="noopener"><img width="1718" height="1028" src="img/doc-first-join.png" alt="The #isekur channel with people greeting and the autojoin saved" loading="lazy"></a><figcaption>In the channel, with <code>/autojoin add</code> done</figcaption></figure>
+<p><b>5. That's it.</b> The next time iSekur starts it connects to SekurNet and joins the channel. <code>/disconnect</code> leaves the network for now, <code>/connect sekurnet</code> comes back, and <code>/server del sekurnet</code> removes it.</p>
+<div class="tip">Already connected without <code>-save</code>? <code>/server sekurnet -save</code> in any tab keeps it, but it reconnects; <code>/autojoin snap</code> keeps it with the channels you have open, without reconnecting.</div>
+<h3 id="first-window">With the window, in the terminal</h3>
+<p><b>1.</b> Type <code>/servers</code> and press <kbd>n</kbd>, for a new server. <b>2.</b> Type the address, the port and <code>-tls</code>, then <kbd>Enter</kbd>. <b>3.</b> Choose <b>No login: save and connect</b> with the arrows and <kbd>Enter</kbd>, or with a click. If you already have an account there, pick how you log in instead and it asks for the rest.</p>
+<div class="duo"><figure class="shot"><a href="img/doc-first-new.png" target="_blank" rel="noopener"><img width="1718" height="688" src="img/doc-first-new.png" alt="The New server box with irc.sekurnet.org 6697 -tls typed" loading="lazy"></a><figcaption><code>/servers</code>, then <kbd>n</kbd>: the address</figcaption></figure><figure class="shot"><a href="img/doc-first-login.png" target="_blank" rel="noopener"><img width="1718" height="688" src="img/doc-first-login.png" alt="The menu that asks how to log in, with No login: save and connect" loading="lazy"></a><figcaption>How to log in, or no login</figcaption></figure></div>
+<h3 id="first-web">In the webchat</h3>
+<p>With the <a href="#webchat">webchat</a> on: <b>1.</b> click the server-rack button, bottom left. <b>2.</b> Fill in the host, the port and a network name; your nick and the channels to join are optional. <b>3.</b> <b>Connect</b> saves the network and connects, <b>Save</b> only saves it. "Connect at startup" is already ticked.</p>
+<figure class="shot"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>https://webchat.sekurnet.org</span></div><a href="img/doc-web-servers.png" target="_blank" rel="noopener"><img width="2200" height="1440" src="img/doc-web-servers.png" alt="The webchat's Servers window, ready for a new network" loading="lazy"></a></div><figcaption>The webchat's Servers window with a new network</figcaption></figure>
+<h3 id="first-trouble">If it doesn't connect</h3>
+<ul>
+<li><b>A certificate error</b>: the server signs its own certificate. If you trust it, add <code>-noverify</code> to the <code>/server</code> line.</li>
+<li><b>Connection refused, or it times out</b>: check the address and the port on the network's website. 6667 goes without <code>-tls</code>.</li>
+<li><b>The nick is in use</b>: pick another with <code>/nick neo2</code>. To keep yours, register it with the network and then <a href="#windows"><code>/login</code></a>.</li>
+</ul>
 
 <h2 id="guide">First steps guide</h2>
 <p>The same pages <code>/guide</code> shows in the app. Turn them with the buttons or the ← → keys.</p>
@@ -588,7 +629,7 @@ announce_back = on</pre>
   <li><b>screensaver</b>: after <code>idle</code> minutes (10) without a key, click or mouse move, the terminal and the webchat show digital rain, floating particles or a quiet sky of drifting stars until you touch something; with <code>lock</code> on, waking asks for the lock password. Locking iSekur (Alt+S, <code>/lock</code>) starts one too, behind the password box. <code>/screensaver [name]</code> starts one now.</li>
   <li><b>preview</b>: under links people post, in the webchat: a card with the page's title, description and picture, the picture itself for image links, and a player for audio and video links. In the terminal, the title and description as text.</li>
   <li><b>push</b>: your highlights and private messages pushed to your phone, tablet or browser while you're away or nothing is attached, through ntfy (no account: the ntfy app, or ntfy.sh in a browser) or a Telegram bot. <code>/push test</code> checks it.</li>
-  <li><b>proxy</b>: connects the networks you pick through a SOCKS4/SOCKS5 or HTTP proxy, or an SSH jump host (<code>ssh -W</code>); the others stay direct.</li>
+  <li><b>proxy</b>: connects the networks you pick through a SOCKS4/SOCKS5 or HTTP proxy, or an SSH jump host (<code>ssh -W</code>); the others stay direct. <code>/plugin set proxy@sekurnet url socks5://127.0.0.1:9050</code>, then <code>/reconnect</code>; a proxy with a user takes <code>socks5://me@host:1080</code> and its password in <code>/plugin set proxy@sekurnet password secret</code>, kept encrypted. A <code>url</code> that can't be used stops the connection. Only the IRC connection goes through the proxy: DCC, link previews and other plugins' downloads don't.</li>
   <li><b>remind</b>: <code>/remind 10m check the build</code>, <code>/remind 1h30m ...</code>, <code>/remind 18:30 call home</code>: shown in that tab and the one you're on, and saved, so one due while iSekur was off shows when it starts. <code>/remind</code> lists them, <code>/remind del 2</code> removes one.</li>
   <li><b>zen</b>: <code>/zen</code> hides the tabs, the nicklist, the topic and the status bar and leaves only the chat, in a column in the middle, the last lines bright and the ones before them dimmed, so you keep the thread without the noise. <code>/zen</code> again or Esc brings everything back; nothing is saved.</li>
   <li><b>slap</b>: <code>/slap bob</code>, the classic large trout, or <code>/slap -s fish bob</code> for a random fish. Several nicks at once, slappers of your own (<code>/slap -h</code>), and <i>Slap</i> in a nick's menu. <code>slapback</code> (off) slaps back whoever slaps you, with limits so two automatic slappers can't keep going.</li>

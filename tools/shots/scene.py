@@ -103,7 +103,7 @@ def seed_logs():  # the days before today in the log folder, so /logs has a tree
 def stop():
     typ("/exit -y"); time.sleep(0.8); tmux("kill-server"); time.sleep(0.3)
 
-def start(theme, rows, web=False, extra="", logon="off"):
+def start(theme, rows, web=False, extra="", logon="off", first=False):
     d = "/tmp/iskshot"; os.makedirs(d, exist_ok=True)
     open(f"{d}/isekur.conf", "w").write(f"""[general]
 nick = neo
@@ -118,12 +118,12 @@ log = {logon}
 keep_history = off
 banner_anim = off
 flood_interval_ms = 0
-{extra}[server.sekurnet]
+{extra}{"" if first else f"""[server.sekurnet]
 host = 127.0.0.1
 port = {PXPORT}
 tls = false
 autojoin = #isekur,#linux,#retro,#secret
-[web]
+"""}[web]
 autostart = {'on' if web else 'off'}
 port = {os.environ.get('SHOT_WEB_PORT') or 18443}
 user = me
@@ -133,7 +133,7 @@ password_hash = {HASH}
          f"cd {ISK} && TERM=xterm-256color COLORTERM=truecolor ./isekur -c {d}/isekur.conf")
     for _ in range(60):
         time.sleep(0.25); pump()
-        if "#secret" in tmux("capture-pane", "-t", "s", "-p"): break
+        if ("[CMD]" if first else "#secret") in tmux("capture-pane", "-t", "s", "-p"): break
     time.sleep(1)
 
 def chat(theme="neon"):
@@ -194,6 +194,24 @@ elif mode == "windows":  # the core windows: /servers (and its login picker), /l
     keys("M-3"); typ("/logs"); time.sleep(1.2); cap("doc-logs")
     keys("Tab"); keys("Up"); keys("/"); tmux("send-keys", "-t", "s", "-l", "webchat"); time.sleep(0.4); keys("Enter"); time.sleep(1.2); cap("doc-logs-find"); keys("Escape")
     stop()
+elif mode == "first":  # "Your first network" in the docs: an iSekur nobody has set up yet, by command and by the /servers window
+    import re
+    start("tokyonight", 24, first=True)
+    real = "/server irc.sekurnet.org 6697 -tls -name sekurnet -save"
+    def capr(name):  # the reader's address where the scene connects to the scratch proxy (same cells: the padding gives or takes the rest)
+        cap(name); p = f"{HERE}/{name}.ans"; here, there = f"127.0.0.1:{PXPORT}", "irc.sekurnet.org:6697 (TLS)"
+        s = open(p).read()
+        s = re.sub(re.escape(here) + r"([^\n]*?) {%d}" % (len(there) - len(here)), lambda m: there + m[1], s)
+        for pat, by in ((r" \(v[\d.]+-\d+-g\w+(?:-dirty)?\)", ""), ("Attached: \\S+,", "Attached: neo,")):  # a development build's version, this machine's user
+            s = re.sub("(?m)" + pat + "(.*)$", lambda m: by + m[1] + " " * (len(m[0]) - len(by + m[1])), s)
+        open(p, "w").write(s)
+    tmux("send-keys", "-t", "s", "-l", real); keys("Escape"); capr("doc-first-server"); keys("C-u")
+    typ(f"/server 127.0.0.1 {PXPORT} -name sekurnet -save"); time.sleep(2); pump(); keys("PageUp"); keys("PageUp"); capr("doc-first-connected"); keys("End")
+    typ("/join #isekur"); time.sleep(1); pump(); typ("/clear"); say("morpheus", "welcome, neo"); say("tank", "hi neo! ask away if you get stuck"); pump()
+    typ("hi all, first time here"); typ("/autojoin add"); time.sleep(0.5); cap("doc-first-join")
+    typ("/server del sekurnet"); time.sleep(0.8); keys("Enter"); time.sleep(0.5); typ("/clear"); tmux("resize-window", "-t", "s", "-y", "14"); time.sleep(0.5)
+    typ("/servers"); time.sleep(0.6); keys("n"); time.sleep(0.4); tmux("send-keys", "-t", "s", "-l", "irc.sekurnet.org 6697 -tls"); cap("doc-first-new")
+    keys("Enter"); time.sleep(0.5); cap("doc-first-login"); keys("Escape"); stop()
 elif mode == "layout":  # tab_bar_position = left: the tabs as a tree down the side
     start("tokyonight", 24, extra="tab_bar_position = left\n"); chat(); cap("doc-layout"); stop()
 elif mode == "web":
