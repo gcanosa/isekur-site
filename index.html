@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iSekur — open source terminal IRC client with a webchat</title>
-<meta name="description" content="iSekur is a free, open source terminal IRC client for macOS and Linux: 46 color themes, IRCv3 and SASL, detach and attach like tmux, a built-in webchat that mirrors your session (bouncer style), end-to-end encrypted chats, and soju and ZNC bouncer support.">
+<meta name="description" content="iSekur is a free, open source terminal IRC client for macOS and Linux: 48 color themes, IRCv3 and SASL, detach and attach like tmux, a built-in webchat that mirrors your session (bouncer style), end-to-end encrypted chats, and soju and ZNC bouncer support.">
 <meta name="keywords" content="IRC client, terminal IRC client, open source IRC, IRCv3, IRC bouncer, soju, ZNC, webchat, TUI, macOS, Linux, C++">
 <meta name="author" content="Gerardo Canosa">
 <meta name="robots" content="index, follow">
@@ -14,14 +14,14 @@
 <meta property="og:site_name" content="iSekur">
 <meta property="og:url" content="https://gcanosa.github.io/isekur-site/">
 <meta property="og:title" content="iSekur — open source terminal IRC client">
-<meta property="og:description" content="46 themes, IRCv3, detach/attach like tmux, a live webchat, end-to-end encrypted queries and channels. Free for macOS and Linux.">
+<meta property="og:description" content="48 themes, IRCv3, detach/attach like tmux, a live webchat, end-to-end encrypted queries and channels. Free for macOS and Linux.">
 <meta property="og:image" content="https://gcanosa.github.io/isekur-site/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="iSekur running in a terminal with the Rosé Pine theme">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="iSekur — open source terminal IRC client">
-<meta name="twitter:description" content="46 themes, IRCv3, detach/attach like tmux, a live webchat and end-to-end encryption.">
+<meta name="twitter:description" content="48 themes, IRCv3, detach/attach like tmux, a live webchat and end-to-end encryption.">
 <meta name="twitter:image" content="https://gcanosa.github.io/isekur-site/img/og.png">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -276,7 +276,7 @@ footer a{color:var(--muted);text-decoration:underline}
     <div class="term" id="term">
       <div class="tbar"><i></i><i></i><i></i><span>isekur</span></div>
       <div class="scr" id="scr">
-        <div class="row" data-c="topic">iSekur <b>colorful</b> terminal IRC client | <b>46 themes</b> | github.com/gcanosa/iSekur</div>
+        <div class="row" data-c="topic">iSekur <b>colorful</b> terminal IRC client | <b>48 themes</b> | github.com/gcanosa/iSekur</div>
         <div class="row" data-c="tabbar"><span data-c="tab_home" class="b"> 1:cmd </span> <span data-c="tab_server"> 2:SekurNet </span> <span data-c="tab_active"> 3:#isekur </span> <span data-c="tab_data"> 4:#linux </span> <span data-c="tab_msg"> 5:#retro </span> <span data-c="tab_hilight"> 6:#secret 🔒</span></div>
         <div class="body">
           <div class="chat" id="chat"></div>
@@ -306,7 +306,7 @@ footer a{color:var(--muted);text-decoration:underline}
   <h2>Everything you want from IRC.<br>Nothing you have to fight.</h2>
   <p class="lead">One small binary. A first-steps guide opens on the first start.</p>
   <div class="grid">
-    <div class="card" style="--c:#ff5fd7"><span class="ic">46 themes</span><h3>Truly colorful</h3><p>Dark and light 24-bit themes, from neon to the classic mIRC look. <code>/theme</code> previews them live.</p></div>
+    <div class="card" style="--c:#ff5fd7"><span class="ic">48 themes</span><h3>Truly colorful</h3><p>Dark and light 24-bit themes, from neon to the classic mIRC look. <code>/theme</code> previews them live.</p></div>
     <div class="card" style="--c:#7dcfff"><span class="ic">Alt+D</span><h3>Detach &amp; attach</h3><p>Like tmux, built in. Come back from any terminal or SSH login.</p></div>
     <div class="card" style="--c:#ffcb6b"><span class="ic">webchat</span><h3>Your session in a browser</h3><p>The same live session on your phone, installable as an app.</p></div>
     <div class="card" style="--c:#c792ea"><span class="ic">🔒 e2e</span><h3>Encrypted chats</h3><p>Queries and channels only the people with the password can read.</p></div>
@@ -318,7 +318,7 @@ footer a{color:var(--muted);text-decoration:underline}
 
 <section id="themes">
   <div class="kicker">The real thing</div>
-  <h2>Same chat, six of the 46 themes.</h2>
+  <h2>Same chat, six of the 48 themes.</h2>
   <p class="lead">Real screenshots. A theme changes the bars, tabs, nicklist, nick colors, even the layout.</p>
   <div class="gal-tabs" role="tablist"><button role="tab" aria-selected="true" data-g="mirc">mIRC</button><button role="tab" aria-selected="false" data-g="rose-pine">Rosé Pine</button><button role="tab" aria-selected="false" data-g="ayu">Ayu</button><button role="tab" aria-selected="false" data-g="neon">Neon</button><button role="tab" aria-selected="false" data-g="catppuccin-latte">Catppuccin Latte</button><button role="tab" aria-selected="false" data-g="dracula">Dracula</button></div>
   <div class="gal" id="gal"><img class="on" data-g="mirc" src="img/chat-mirc.png" alt="iSekur in the mIRC theme: topic bar, tabs, chat with a new marker, nicklist and status bar" width="1718" height="960"><img data-g="rose-pine" src="img/chat-rose-pine.png" alt="iSekur in the Rosé Pine theme: topic bar, tabs, chat with a new marker, nicklist and status bar" width="1718" height="960"><img data-g="ayu" src="img/chat-ayu.png" alt="iSekur in the Ayu theme: topic bar, tabs, chat with a new marker, nicklist and status bar" width="1718" height="960"><img data-g="neon" src="img/chat-neon.png" alt="iSekur in the Neon theme: topic bar, tabs, chat with a new marker, nicklist and status bar" width="1718" height="960"><img data-g="catppuccin-latte" src="img/chat-catppuccin-latte.png" alt="iSekur in the Catppuccin Latte theme: topic bar, tabs, chat with a new marker, nicklist and status bar" width="1718" height="960"><img data-g="dracula" src="img/chat-dracula.png" alt="iSekur in the Dracula theme: topic bar, tabs, chat with a new marker, nicklist and status bar" width="1718" height="960"></div>
@@ -521,7 +521,7 @@ function paint(name) {
   r.setProperty('--t-sep', (t.separator||[t.fg+'44'])[0]);
   r.setProperty('--t-marker', (t.marker||t.tab_hilight||[t.fg])[0]);
   s.querySelectorAll('[data-c]').forEach(e => {
-    const v = t[e.dataset.c]; e.style.color = v ? v[0] : ''; e.style.backgroundColor = v && v[1] && v[1][0]=='#' ? v[1] : '';
+    const v = t[e.dataset.c]; e.style.color = v && !(e.closest('[data-c=status]') && v[0] === (t.status||[])[1]) ? v[0] : ''; e.style.backgroundColor = v && v[1] && v[1][0]=='#' ? v[1] : '';
     e.classList.toggle('b', !!(v && v.includes('b')));
   });
   s.querySelectorAll('[data-p]').forEach(e => e.style.color = t.pal[e.dataset.p % t.pal.length] || t.fg);
