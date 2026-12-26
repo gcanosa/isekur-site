@@ -794,7 +794,7 @@ end)</pre>
 <table>
 <tr><th>Option</th><th>What it does</th></tr>
 <tr><td><code>-c file</code>, <code>--config file</code></td><td>Use <code>file</code> instead of <code>~/.config/isekur/isekur.conf</code> (also as <code>--config=file</code>)</td></tr>
-<tr><td><code>-d</code>, <code>--daemon</code></td><td>Start in the background without a terminal. Attach with <code>--attach</code> or the webchat, which this mode always starts. Its run log goes to <code>isekur.log</code> next to the config: a timestamped line for start and stop (and why), servers connecting and dropping, attaches, the webchat and BNC, console errors and crashes.</td></tr>
+<tr><td><code>-d</code>, <code>--daemon</code></td><td>Start in the background without a terminal. Attach with <code>--attach</code> or the webchat, which this mode always starts. Its run log goes to <code>isekur.log</code> next to the config: a timestamped line for start and stop (and why), servers connecting and dropping, attaches, the webchat and BNC, console errors and crashes. <span class="git">git</span> Also why a webchat page loaded or reconnected, and how long it was away: look there when the page seems to refresh by itself.</td></tr>
 <tr><td><code>-f</code>, <code>--foreground</code></td><td>Like <code>--daemon</code> but without forking: iSekur stays in the process it was started from and logs to stdout and stderr. For systemd, Docker and launchd, which want the service to stay in the foreground.</td></tr>
 <tr><td><code>-a</code>, <code>--attach</code></td><td>Bring a detached iSekur back to this terminal. With none running for that config, a new one starts.</td></tr>
 <tr><td><code>-l</code>, <code>--list</code></td><td>List the running iSekurs, each with the command that attaches it</td></tr>
