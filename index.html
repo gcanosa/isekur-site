@@ -185,18 +185,18 @@ pre.sh .p{color:var(--pink);user-select:none}
 .tabs button{font:600 14px var(--mono);padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#ffffff06;color:var(--muted);cursor:pointer}
 .tabs button[aria-selected=true]{color:#16001a;background:var(--violet);border-color:var(--violet)}
 .panel[hidden]{display:none}
-.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}
-.dl>a,.dl>div{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#ffffff06;color:var(--fg)}
-.dl>a:hover,.dl>div:hover{border-color:var(--cyan);text-decoration:none}
-.dl>a,.dl>div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
-.dl .os{grid-row:span 2;width:26px;height:26px;fill:var(--muted);color:var(--muted);transition:fill .15s,color .15s}
-.dl>a:hover .os,.dl>div:hover .os{fill:var(--cyan);color:var(--cyan)}
-.dl small{display:flex;align-items:center;gap:5px;color:var(--muted);font:12px var(--mono)}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:10px;margin-top:14px}
+.dl>div{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-content:start;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}
+.dl>div:hover{border-color:var(--cyan)}
+.dl .os{grid-row:span 3;align-self:start;width:26px;height:26px;fill:var(--muted);color:var(--muted);transition:fill .15s,color .15s}
+.dl>div:hover .os{fill:var(--cyan);color:var(--cyan)}
+.dl small{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:var(--muted);font:12px var(--mono)}
+.dl .v{min-width:16ch}
+@media (max-width:420px){.dl>div{padding:12px;column-gap:8px}.dl small{column-gap:6px}}
 .dl .arch{width:12px;height:12px;flex:none}
-.dl .archs{flex-wrap:wrap;gap:4px 8px}
 .dl .need{margin-left:10px;color:var(--muted);font:12px var(--mono)}
+.dl .pill{--c:var(--violet);display:inline-flex;align-items:center;gap:5px;padding:1px 9px 1px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
 /* an architecture is a tag of its own colour wherever it appears: x86_64 cyan, arm64 pink */
-.dl .pill{display:inline-flex;align-items:center;gap:5px;padding:1px 9px 1px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
 .dl .x64{--c:var(--cyan)}
 .dl .a64{--c:var(--pink)}
 .dl a.pill:hover,.dl a.pill:focus-visible{background:color-mix(in srgb,var(--c) 28%,transparent);border-color:var(--c);text-decoration:none}
@@ -446,11 +446,13 @@ footer a{color:var(--muted);text-decoration:underline}
       <symbol id="arch-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></g></symbol>
     </svg>
     <div class="dl">
-      <a href="https://github.com/gcanosa/iSekur/releases/download/v0.6.3/isekur-macos-arm64.tar.gz"><svg class="os"><use href="#os-apple"/></svg>macOS<small><span class="pill a64"><svg class="arch"><use href="#arch-chip"/></svg>arm64</span>Apple silicon</small></a>
-      <div><svg class="os"><use href="#os-linux"/></svg><span>Linux<span class="need">libssl3</span></span><small class="archs"><a class="pill x64" title="Intel and AMD, 64-bit" href="https://github.com/gcanosa/iSekur/releases/download/v0.6.3/isekur-linux-x86_64.tar.gz"><svg class="arch"><use href="#arch-chip"/></svg>x86_64</a><a class="pill a64" title="ARM, 64-bit: Raspberry Pi, Ampere, Graviton" href="https://github.com/gcanosa/iSekur/releases/download/v0.6.3/isekur-linux-arm64.tar.gz"><svg class="arch"><use href="#arch-chip"/></svg>arm64</a></small></div>
-      <a href="https://github.com/gcanosa/iSekur/releases/download/v0.6.3/isekur-windows-x86_64.zip"><svg class="os"><use href="#os-windows"/></svg>Windows<small><span class="pill x64"><svg class="arch"><use href="#arch-chip"/></svg>x86_64</span>Cygwin build</small></a>
-      <a href="https://github.com/gcanosa/iSekur/releases/download/v0.6.3/isekur-src.tar.gz"><svg class="os"><use href="#os-src"/></svg>Source<small>tar.gz</small></a>
+      <div><svg class="os"><use href="#os-apple"/></svg><span>macOS<span class="need">nightly: 11 or newer</span></span><small><span class="v">stable <span class="sver">v0.6.3</span></span><a class="pill a64" title="Apple silicon" href="https://github.com/gcanosa/iSekur/releases/download/v0.6.3/isekur-macos-arm64.tar.gz"><svg class="arch"><use href="#arch-chip"/></svg>arm64</a></small><small><span class="v">nightly <span class="nver">build</span></span><a class="pill a64" title="Apple silicon" data-nightly="macos-arm64" href="https://github.com/gcanosa/iSekur/releases/tag/nightly"><svg class="arch"><use href="#arch-chip"/></svg>arm64</a><a class="pill x64" title="Intel Mac" data-nightly="macos-x86_64" href="https://github.com/gcanosa/iSekur/releases/tag/nightly"><svg class="arch"><use href="#arch-chip"/></svg>x86_64</a></small></div>
+      <div><svg class="os"><use href="#os-linux"/></svg><span>Linux<span class="need">needs libssl3</span></span><small><span class="v">stable <span class="sver">v0.6.3</span></span><a class="pill x64" title="Intel and AMD, 64-bit" href="https://github.com/gcanosa/iSekur/releases/download/v0.6.3/isekur-linux-x86_64.tar.gz"><svg class="arch"><use href="#arch-chip"/></svg>x86_64</a><a class="pill a64" title="ARM, 64-bit: Raspberry Pi, Ampere, Graviton" href="https://github.com/gcanosa/iSekur/releases/download/v0.6.3/isekur-linux-arm64.tar.gz"><svg class="arch"><use href="#arch-chip"/></svg>arm64</a></small><small><span class="v">nightly <span class="nver">build</span></span><a class="pill x64" title="Intel and AMD, 64-bit" data-nightly="linux-x86_64" href="https://github.com/gcanosa/iSekur/releases/tag/nightly"><svg class="arch"><use href="#arch-chip"/></svg>x86_64</a><a class="pill a64" title="ARM, 64-bit: Raspberry Pi, Ampere, Graviton" data-nightly="linux-arm64" href="https://github.com/gcanosa/iSekur/releases/tag/nightly"><svg class="arch"><use href="#arch-chip"/></svg>arm64</a></small></div>
+      <div><svg class="os"><use href="#os-linux"/></svg><span>Alpine<span class="need">musl</span></span><small><span class="v">nightly <span class="nver">build</span></span><a class="pill x64" title="Intel and AMD, 64-bit" data-nightly="alpine-x86_64" href="https://github.com/gcanosa/iSekur/releases/tag/nightly"><svg class="arch"><use href="#arch-chip"/></svg>x86_64</a><a class="pill a64" title="ARM, 64-bit: Raspberry Pi, Ampere, Graviton" data-nightly="alpine-arm64" href="https://github.com/gcanosa/iSekur/releases/tag/nightly"><svg class="arch"><use href="#arch-chip"/></svg>arm64</a></small></div>
+      <div><svg class="os"><use href="#os-windows"/></svg><span>Windows<span class="need">Cygwin build</span></span><small><span class="v">stable <span class="sver">v0.6.3</span></span><a class="pill x64" title="Intel and AMD, 64-bit" href="https://github.com/gcanosa/iSekur/releases/download/v0.6.3/isekur-windows-x86_64.zip"><svg class="arch"><use href="#arch-chip"/></svg>x86_64</a></small><small><span class="v">nightly <span class="nver">build</span></span><a class="pill x64" title="Intel and AMD, 64-bit" data-nightly="windows-x86_64" href="https://github.com/gcanosa/iSekur/releases/tag/nightly"><svg class="arch"><use href="#arch-chip"/></svg>x86_64</a></small></div>
+      <div><svg class="os"><use href="#os-src"/></svg><span>Source</span><small><span class="v">stable <span class="sver">v0.6.3</span></span><a class="pill" href="https://github.com/gcanosa/iSekur/releases/download/v0.6.3/isekur-src.tar.gz">tar.gz</a></small><small><span class="v">newest code</span><a class="pill" href="https://github.com/gcanosa/iSekur">git</a></small></div>
     </div>
+    <p class="dlnote"><b>Nightly</b> is what the next release will have, built every night that the tests pass. It may have bugs, and <a href="https://github.com/gcanosa/iSekur/issues/new?template=bug.yml">reports</a> help. Unpack it and run its <code>install.sh ~/.local</code>, no <code>sudo</code>: <a href="docs.html#nightly">how it works</a>.</p>
     <p class="dlnote">Windows: unzip and run <code>isekur.cmd</code>. It can't detach; for everything use <a href="https://learn.microsoft.com/windows/wsl/install">WSL</a> with the Linux package.</p>
   </div>
   <div class="panel" id="p-src" hidden><pre class="sh"><span class="c"># needs a C++17 compiler, GNU make and OpenSSL 1.1+/LibreSSL with its headers</span>
