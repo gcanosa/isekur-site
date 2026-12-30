@@ -496,6 +496,8 @@ backlog       = 50                  <span class="c"># lines of each tab a client
 <tr><td>mIRC</td><td><code>/server -m home.example +6698 me/sekurnet:secret</code> (<code>+</code> is TLS; accept the certificate when it asks)</td></tr>
 </table>
 <p>The client gets the channels iSekur is in with their topics and nicks, the last <code>backlog</code> lines of each tab, then everything live. <code>/quit</code> there only disconnects that client; iSekur stays on the network. When the network drops, the client's channels close with a note and open again on the rejoin.</p>
+<p><span class="git">git</span> People you <code>/ignore</code> in iSekur are ignored for the clients too; <code>/set bnc.ignore off</code> lets their messages through. An ignore of joins and parts only (<code>-j</code>) stays iSekur's own, since the clients need those for their nick lists.</p>
+<p><span class="git">git</span> A connected client counts as you being there, so the <code>autoaway</code> plugin doesn't mark you away. One that asks for <code>causal.agency/passive</code>, such as a logger or a notifier, doesn't count. <code>/bnc</code> shows it as passive.</p>
 <p>A client can log in with a certificate instead of the password (SASL EXTERNAL, over TLS). Put the certificate's SHA-256 in <code>/set bnc.certfp</code>, comma-separated for several; get it with <code>openssl x509 -noout -fingerprint -sha256 -in client.pem</code>. Clients without a matching certificate still use the password.</p>
 <h3>Another iSekur as the client</h3>
 <p>A laptop's iSekur can use the one at home as its server, without ssh:</p>
@@ -504,6 +506,7 @@ backlog       = 50                  <span class="c"># lines of each tab a client
 /save
 /connect home</pre>
 <p>It gets the IRCv3 the BNC offers: <code>draft/chathistory</code> served from the home iSekur's tabs (history on join and when scrolling up, even on networks without it), <code>message-tags</code> (replies, reactions, typing), <code>echo-message</code>, <code>labeled-response</code>, <code>server-time</code>, <code>batch</code>, <code>away-notify</code>, <code>account-notify</code>, <code>account-tag</code>, <code>chghost</code>, <code>setname</code>, <code>extended-join</code>, <code>multi-prefix</code>, <code>userhost-in-names</code> and <code>invite-notify</code>. Other IRCv3 clients ask for what they know the same way.</p>
+<p><span class="git">git</span> If the laptop stays connected all day, <code>/set server.home.bouncer_passive on</code>, then reconnect: it no longer counts as you being there, and the iSekur at home can still mark you away. It works with pounce too. Suggested by Koragg.</p>
 <div class="tip">The BNC and attaching over ssh aren't the same thing. <code>ssh -t host isekur --attach</code> shows the remote iSekur itself, with everything. The BNC lets any IRC client in with its own look, but only what IRC carries: no <code>/set</code>, plugins or log browser.</div>
 
 <h2 id="bouncers">soju, ZNC and other bouncers</h2>
@@ -522,7 +525,9 @@ sasl_pass = secret</pre>
 <tr><td><code>alice/libera</code></td><td>that network only</td></tr>
 <tr><td><code>/set server.soju.bouncer_networks off</code></td><td>no networks are added</td></tr>
 </table>
-<p>Listing networks needs SASL: soju only accepts it after that, so with a server password iSekur connects and says so. Chat history comes from soju too, private chats you had no tab open for included. File uploads, search and web push, soju's other extensions, aren't used.</p>
+<p>Listing networks needs SASL: soju only accepts it after that, so with a server password iSekur connects and says so. Chat history comes from soju too, private chats you had no tab open for included.</p>
+<p><span class="git">git</span> soju can keep your ignore list, for every client you have on it. <code>/set server.soju.bouncer_ignores on</code>, then reconnect: a plain <code>/ignore nick</code> goes to soju (its <code>soju.im/blocked</code>), <code>/unignore nick</code> takes it off, and what another client changes there shows here. Masks, types and times (<code>/ignore -u2h nick</code>) stay in iSekur, as do the ignores you already had. It is off by default. Suggested by Koragg.</p>
+<p>File uploads, search and web push, soju's other extensions, aren't used.</p>
 <h3>ZNC</h3>
 <p>Set the server password to <code>user/network:password</code> (<code>/login password</code>). iSekur asks ZNC's playback module for what came after the last line it has, shows what you sent from other clients, and <code>/msg *status help</code> works in a tab of its own.</p>
 <pre>[server.libera]
