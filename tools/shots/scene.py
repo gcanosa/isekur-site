@@ -16,7 +16,7 @@ m = bots["morpheus"]
 for ch in ["#isekur", "#linux", "#retro", "#secret"]:
     m.send(f"JOIN {ch}")
 time.sleep(0.3)
-m.send(f"TOPIC #isekur :iSekur {C}13colorful{O} terminal IRC client | {B}v0.6.2{B} out now | https://github.com/gcanosa/iSekur")
+m.send(f"TOPIC #isekur :iSekur {C}13colorful{O} terminal IRC client | {B}v0.6.4{B} out now | https://github.com/gcanosa/iSekur")
 for n, b in bots.items():
     if n not in ("morpheus", "cypher"): b.send("JOIN #isekur")
 bots["tank"].send("JOIN #retro"); bots["trinity"].send("JOIN #secret")
@@ -61,7 +61,7 @@ def seal(pw, text, ch="#secret"):  # what /e2e #secret sends (src/e2e.cpp)
     nonce = os.urandom(12)
     return "+iSE " + base64.b64encode(nonce + AESGCM(k).encrypt(nonce, text.encode(), ch.encode())).decode()
 def secret():
-    keys("M-6"); typ("/e2e #secret"); time.sleep(0.5); typ("zion"); time.sleep(1)
+    keys("M-5"); typ("/e2e #secret"); time.sleep(0.5); typ("zion"); time.sleep(1)
     say("trinity", seal("zion", "the docks at 0600, bring the keys"), "#secret"); pump()
     typ("copy that. nobody else on the server can read this")
     bots["cypher"].send("JOIN #secret"); time.sleep(0.2)
@@ -129,15 +129,15 @@ port = {os.environ.get('SHOT_WEB_PORT') or 18443}
 user = me
 password_hash = {HASH}
 """)
-    tmux("new-session", "-d", "-s", "s", "-x", "100", "-y", str(rows),
-         f"cd {ISK} && TERM=xterm-256color COLORTERM=truecolor ./isekur -c {d}/isekur.conf")
+    tmux("new-session", "-d", "-s", "s", "-x", "100", "-y", str(rows),  # no SSH_*: over ssh the "Attached:" line would publish your address
+         f"cd {ISK} && env -u SSH_CONNECTION -u SSH_CLIENT -u SSH_TTY TERM=xterm-256color COLORTERM=truecolor ./isekur -c {d}/isekur.conf")
     for _ in range(60):
         time.sleep(0.25); pump()
         if ("[CMD]" if first else "#secret") in tmux("capture-pane", "-t", "s", "-p"): break
     time.sleep(1)
 
 def chat(theme="neon"):
-    keys("M-3"); time.sleep(0.5); keys("M-4"); time.sleep(0.3)
+    keys("M-2"); time.sleep(0.5); keys("M-3"); time.sleep(0.3)
     say("morpheus", "morning all, coffee is on")
     say("tank", "just pushed the read marker and daily log rotation")
     say("switch", f"{C}09CI{O} is green on linux, macos, freebsd {B}and{B} cygwin")
@@ -146,7 +146,7 @@ def chat(theme="neon"):
     say("morpheus", f"neo: the {C}13{theme}{O} theme looks great on your screen?")
     say("apoc", f"{C}04r{C}07a{C}08i{C}09n{C}12b{C}02o{C}06w{O} mIRC colors render in true color too")
     say("tank", "anyone still running a 486 here?", "#retro")
-    time.sleep(0.4); keys("M-3"); pump()
+    time.sleep(0.4); keys("M-2"); pump()
     typ("yes! and /grep finds anything in the scrollback")
     say("mouse", "release notes: https://github.com/gcanosa/iSekur/releases/latest")
     typ("/me detaches with Alt+D and goes for lunch")
@@ -167,31 +167,31 @@ elif mode == "ui":
     cap("settings"); keys("q"); stop()
 elif mode == "docs":
     start("tokyonight", 24); chat()
-    keys("M-1"); cap("doc-welcome")
+    keys("M-0"); cap("doc-welcome")
     tmux("resize-window", "-t", "s", "-y", "16"); time.sleep(0.5)  # these two sit side by side on the page: a short window, no empty chat above the table
-    keys("M-2"); typ("/list"); time.sleep(1); cap("doc-list"); keys("Escape")
-    keys("M-3"); typ("/whois morpheus"); time.sleep(0.6); cap("doc-whois")
+    keys("M-1"); typ("/list"); time.sleep(1); cap("doc-list"); keys("Escape")
+    keys("M-2"); typ("/whois morpheus"); time.sleep(0.6); cap("doc-whois")
     tmux("resize-window", "-t", "s", "-y", "24"); time.sleep(0.5)
     tmux("send-keys", "-t", "s", "-l", "/se"); cap("doc-suggest"); keys("C-u"); keys("Escape")
     keys("C-g"); tmux("send-keys", "-t", "s", "-l", "li"); cap("doc-find"); keys("Escape"); keys("Escape")
     click_nick("morpheus"); cap("doc-nickmenu"); keys("Escape")
     typ("/help server"); cap("doc-help-server")
     secret(); cap("doc-e2e")
-    keys("M-3"); typ("/lock"); time.sleep(0.4); typ("shot"); time.sleep(0.6); typ("shot"); time.sleep(1); cap("doc-lock"); typ("shot"); time.sleep(0.5)
+    keys("M-2"); typ("/lock"); time.sleep(0.4); typ("shot"); time.sleep(0.6); typ("shot"); time.sleep(1); cap("doc-lock"); typ("shot"); time.sleep(0.5)
     typ("/exit -y"); time.sleep(0.5); typ("shot"); time.sleep(0.8); tmux("kill-server")
 elif mode == "windows":  # the core windows: /servers (and its login picker), /logs, /keys, /bans
     seed_logs()
     start("tokyonight", 26, logon="on"); chat()
     for mask in ("troll!*@*", "*!*@spam.example.net", "bot*!*@*"):
         m.send(f"MODE #isekur +b {mask}"); time.sleep(0.2)
-    pump(); keys("M-3"); typ("/bans"); time.sleep(1); cap("doc-bans"); keys("Escape")
+    pump(); keys("M-2"); typ("/bans"); time.sleep(1); cap("doc-bans"); keys("Escape")
     keys("F1"); time.sleep(0.8); cap("doc-keys"); keys("Escape")
     for k, v in (("host", "irc.sekurnet.org"), ("port", "6697"), ("tls", "true")): typ(f"/set server.sekurnet.{k} {v}")  # what a reader has, not the scratch proxy (they apply at the next connect)
-    typ("/save"); keys("M-3"); typ("/servers"); time.sleep(0.8); cap("doc-servers"); keys("q")
-    keys("M-2"); typ("/clear"); tmux("resize-window", "-t", "s", "-y", "12"); time.sleep(0.5)  # the login picker (l) opens over the server's tab: a short window around it
+    typ("/save"); keys("M-2"); typ("/servers"); time.sleep(0.8); cap("doc-servers"); keys("q")
+    keys("M-1"); typ("/clear"); tmux("resize-window", "-t", "s", "-y", "12"); time.sleep(0.5)  # the login picker (l) opens over the server's tab: a short window around it
     typ("/servers"); time.sleep(0.6); keys("l"); time.sleep(0.6); cap("doc-login"); keys("Escape"); keys("Escape")
     tmux("resize-window", "-t", "s", "-y", "26"); time.sleep(0.5)
-    keys("M-3"); typ("/logs"); time.sleep(1.2); cap("doc-logs")
+    keys("M-2"); typ("/logs"); time.sleep(1.2); cap("doc-logs")
     keys("Tab"); keys("Up"); keys("/"); tmux("send-keys", "-t", "s", "-l", "webchat"); time.sleep(0.4); keys("Enter"); time.sleep(1.2); cap("doc-logs-find"); keys("Escape")
     stop()
 elif mode == "first":  # "Your first network" in the docs: an iSekur nobody has set up yet, by command and by the /servers window
