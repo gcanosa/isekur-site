@@ -27,7 +27,7 @@ const { chromium } = require(process.env.PWC);
   await r.fill("#lu", "me"); await r.fill("#lp", "shot"); await r.press("#lp", "Enter");
   await r.waitForSelector("#msgs >> text=see you in", { timeout: 15000 });
   await r.fill("#line", "/theme rose-pine"); await r.press("#line", "Enter"); await r.waitForTimeout(1200);
-  await r.click("#side .tab >> text=#secret"); await r.waitForTimeout(1200);
+  await r.click("#side .tab >> text=secret"); await r.waitForTimeout(1200);
   await r.screenshot({ path: "out/doc-web-e2e.png" });
   await r.setViewportSize({ width: 1100, height: 720 });  // the whole dialog, its buttons too
   await r.click("#addsrv"); await r.waitForTimeout(1200);
